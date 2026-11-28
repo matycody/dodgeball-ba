@@ -9,8 +9,7 @@
 | [deploy.md](deploy.md) | Deploy en Render y Vercel, migraciones, Supabase, Neon, checklist de demo |
 | [sentry.md](sentry.md) | Monitoreo de errores con Sentry (puesta en marcha y estado) |
 | [pruebas.md](pruebas.md) | Vitest, E2E con Playwright, carga y estrés |
-| [informe-pruebas-estres.md](informe-pruebas-estres.md) | Informe completo de las pruebas de estrés post Sprint 4 |
-| [informe-estructura-pps.pdf](informe-estructura-pps.pdf) | Informe de estructura del proyecto |
+| [informe-pruebas-estres.md](informe-pruebas-estres.md) | Informe completo de las pruebas de estrés (06/11, 07/11 y 24/11) |
 
 URLs de producción: frontend https://dodgeball-ba.vercel.app · backend https://dodgeball-ba.onrender.com
 

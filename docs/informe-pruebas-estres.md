@@ -1,6 +1,6 @@
-# Informe de pruebas de estrés — Post Sprint 4
+# Informe de pruebas de estrés
 
-Nov 6, 2026 · @ADMINS
+Rondas del 06/11, 07/11 y 24/11/2026 · la más reciente (post Sprint 5) está al final: "Ronda del 24/11/2026". Las dos primeras describen el estado post Sprint 4.
 
 ## Resumen
 
@@ -110,7 +110,7 @@ Resultado de `/matches`: de 3 req/s a unos 56–75 req/s, con 0 errores hasta 20
 - No hay métricas de CPU ni memoria del servidor durante las pruebas.
 - La causa del error de Prisma no se confirmó en los logs.
 - El primer cálculo en frío (tras un deploy o una escritura) sigue tardando 3–5 s.
-- No se probaron escrituras bajo carga.
+- No se probaron escrituras bajo carga (resuelto en la ronda del 24/11).
 - Las pruebas de sockets salen de una sola IP, con tope de 200 conexiones.
 - Cada push a `main` redeploya y pausa los relojes de partidos en vivo.
 
@@ -119,10 +119,10 @@ Resultado de `/matches`: de 3 req/s a unos 56–75 req/s, con 0 errores hasta 20
 1. Confirmar en Render el tipo de instancia y la región, y mirar CPU y memoria durante una corrida.
 2. Precalentar el caché al arrancar y después de cada escritura.
 3. Aligerar `/matches` (`phasesFor` y `ranksFor`).
-4. Probar escrituras concurrentes y una prueba de resistencia de 30 a 60 minutos.
+4. ~~Probar escrituras concurrentes y una prueba de resistencia de 30 a 60 minutos~~ (hecho el 24/11; falta repetir la resistencia a 1 hora).
 5. Repetir sockets desde otra IP o con `MAX_CONN_PER_IP` más alto, y con operadores enviando comandos.
-6. Correr Playwright con `E2E_EMAIL` y `E2E_PASSWORD` en un entorno de prueba.
-7. ~~Activar la protección de la rama `main`~~ (hecho el 24/11).
+6. ~~Correr Playwright con `E2E_EMAIL` y `E2E_PASSWORD`~~ (hecho el 24/11: 26 de 26).
+7. Activar la protección de la rama `main` en GitHub: pendiente (al 28/11 la regla sigue desactivada).
 
 ## Ronda del 07/11/2026
 

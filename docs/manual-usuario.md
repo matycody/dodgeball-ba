@@ -34,7 +34,7 @@ Sin iniciar sesión se puede mirar todo lo que pasa en las canchas.
 
 - **Partidos:** la misma lista por día, con calendario y filtros que se abren y se cierran, agrupada por torneo.
 
-- **Partido:** tiene hasta seis pestañas (Captura 6). *Resumen* muestra el marcador y los relojes de partido y de set en vivo, el tiempo muerto, tu predicción, la línea de tiempo de los sets (con la duración promedio por set y, al terminar, el parcial del 1.er y 2.º tiempo) y la información del partido. *Jugadores* lista a cada equipo con la foto a la izquierda y el número a la derecha, y marca a quien tiene una sanción. *Predicciones* es la caja para predecir ese partido. *Posiciones* muestra la tabla del torneo y aparece solo si el partido pertenece a un torneo. *Cara a cara* compara a los dos equipos por modalidad (todas, Foam o Cloth). *Info* indica la modalidad y la rama, las reglas de tiempo, quiénes son árbitros y quién es la mesa de control.
+- **Partido:** tiene hasta seis pestañas (Captura 6). *Resumen* muestra el marcador y los relojes de partido y de set en vivo, el tiempo muerto, tu predicción, la línea de tiempo del partido (sets, tarjetas y advertencias, y tiempos muertos en una sola lista, con la duración promedio por set y, al terminar, el parcial del 1.er y 2.º tiempo) y la información del partido. *Jugadores* lista a cada equipo con la foto a la izquierda y el número a la derecha, y marca a quien tiene una sanción. *Predicciones* es la caja para predecir ese partido. *Posiciones* muestra la tabla del torneo y aparece solo si el partido pertenece a un torneo. *Cara a cara* compara a los dos equipos por modalidad (todas, Foam o Cloth). *Info* indica la modalidad y la rama, las reglas de tiempo, quiénes son árbitros y quién es la mesa de control.
 
 - **Reloj flotante:** con la chincheta de la tarjeta o el botón "Fijar reloj" el reloj queda en una ventanita sobre otras pantallas, también en el celular.
 
@@ -46,7 +46,7 @@ Sin iniciar sesión se puede mirar todo lo que pasa en las canchas.
 
 - **Noticias:** siempre disponible en la barra de abajo: feed de novedades con filtro "Mi equipo" y lectura de cada noticia.
 
-- **Reglas del juego:** el reglamento WDBF 2026 de Cloth y Foam. Elegí la modalidad arriba y ves el resumen, las tarjetas y las categorías juveniles y recreativas, con los PDF oficiales (en inglés) para abrir o descargar.
+- **Reglas del juego:** el reglamento WDBF 2026 de Cloth y Foam. Elegí la modalidad arriba y ves el resumen, las tarjetas y las categorías juveniles y recreativas, con los PDF oficiales (en inglés) para abrir o descargar. Bajo el banner hay un video explicativo con voz.
 
 - **Acerca de / Contacto:** de qué trata el proyecto y los Instagram de Dodgeball Buenos Aires.
 
@@ -121,7 +121,7 @@ La organización (rol ADMIN) tiene acceso a todo el menú.
 
 - **Armar jornada:** elegís la sede y la fecha y ordenás los partidos del día por cancha y horario, a mano o con "Autoarmar", y elegís cuántos minutos dura cada turno (Captura 17).
 
-- **Torneos:** crear un torneo con su fixture o sus llaves, pausarlo, reiniciarlo (solo para pruebas y demos), finalizarlo (congela la tabla y define el campeón), enviarlo a "Eliminados" para restaurarlo o borrarlo, agregar partidos fuera del fixture y marcar equipos eliminados (Captura 18). Cada partido se habilita desde acá para que la mesa pueda operarlo.
+- **Torneos:** crear y editar un torneo se hace desde el mismo lugar (con aviso al salir sin guardar); el formato puede ser Liga, Copa o Liga + Playoff. Crear un torneo con su fixture o sus llaves, pausarlo, reiniciarlo (solo para pruebas y demos), finalizarlo (congela la tabla y define el campeón), enviarlo a "Eliminados" para restaurarlo o borrarlo, agregar partidos fuera del fixture y marcar equipos eliminados (Captura 18). Cada partido se habilita desde acá para que la mesa pueda operarlo.
 
 - **Armar el fixture:** en la pestaña Fixture del torneo hay una sola tarjeta con dos modos. *Cargar a mano*: elegís zona, fecha (o "Fecha nueva") y los dos equipos; sirve para armar un fixture propio o cargar un torneo ya jugado. *Sortear automático*: genera las fechas solas. El día, la hora y la cancha son siempre opcionales. Un equipo no puede jugar dos veces en la misma fecha (la app avisa), pero sí en varias fechas del mismo día; si el cruce ya existe en la zona, pide confirmar para agregarlo igual.
 

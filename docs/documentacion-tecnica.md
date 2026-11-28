@@ -32,7 +32,7 @@ La PWA solo existe en el build: para probarla, npm run build y npm run preview e
 |----------|---------------------------------|----------------------------------------------------------------------------------------|
 | backend  | npm run dev / npm start         | Levanta el servidor (node server.js)                                                   |
 | backend  | npm run seed                    | Crea los administradores iniciales                                                     |
-| backend  | npm run smoke                   | Más de 130 chequeos contra un backend en marcha; crea y borra usuarios de prueba SMOKE |
+| backend  | npm run smoke                   | 210 chequeos contra un backend en marcha; crea y borra usuarios de prueba SMOKE |
 | backend  | npm test                        | Tests unitarios con Vitest (motor de timers y partidos extra)                          |
 | frontend | npm run dev                     | Servidor de desarrollo de Vite                                                         |
 | frontend | npm run build / npm run preview | Compila y sirve el build (PWA)                                                         |
@@ -64,6 +64,14 @@ Solo seis variables del backend y tres del frontend son obligatorias; el resto t
 | MEMO_TTL_MS               | No                      | Duración de la memoización de consultas                                                      | 5000                                   |
 | TABLE_LOCK_GRACE_MS       | No                      | Tiempo que espera el bloqueo de mesa antes de liberarse tras una desconexión                 | 15000                                  |
 | MAX_CONN_PER_IP           | No                      | Máximo de conexiones de socket por IP                                                        | 200                                    |
+| DB_POOL_MAX               | No                      | Máximo de conexiones del pool de Prisma                                                      | 15                                     |
+| DB_CONNECT_TIMEOUT_MS     | No                      | Espera máxima para obtener una conexión de la base                                           | 20000                                  |
+| MICROCACHE_STALE_MS       | No                      | Máximo de tiempo que se sirve una respuesta vencida del microcaché (las escrituras la vacían igual) | 90000                           |
+| MICROCACHE_WARM_EVERY_MS  | No                      | Cada cuánto se recalientan las rutas más pedidas cuando no hay tráfico                       | 45000                                  |
+| MICROCACHE_REWARM_TOP     | No                      | Cantidad de rutas que se recalientan tras una escritura (0 lo apaga)                         | 6                                      |
+| RECORDS_FROM              | No                      | Fecha ISO desde la que cuentan los partidos cargados a mano para los récords de diferencia de sets y sets más veloces | 2027-01-01T00:00:00-03:00 |
+| SOCKET_LOG                | No                      | Con 1 registra cada conexión y desconexión de socket (apagado: con cientos de conexiones carga la CPU) | —                           |
+| ORIGEN_URL, DESTINO_URL   | No                      | Conexiones de origen y destino que usa copiar-bd.js                                          | —                                      |
 | BASE_URL                  | No                      | URL del backend que usa npm run smoke                                                        | http://localhost:3001                  |
 
 ### Frontend
@@ -80,11 +88,11 @@ Vite inyecta las variables VITE\_ al compilar: si se cambia una en Vercel hay qu
 
 ## Endpoints de la API REST
 
-La API tiene 153 endpoints: 27 públicos, 24 con sesión, 10 que además piden permiso sobre el partido y 92 solo para la organización. La autenticación es Authorization: Bearer \<access_token de Supabase\>; sin permiso responde 403 Sin permiso. Los GET públicos tienen un microcaché de 5 s y el límite es de 1000 pedidos por minuto por IP.
+La API tiene 183 operaciones REST (las mismas de backend/docs/openapi.yaml). La autenticación es Authorization: Bearer \<access_token de Supabase\>; sin permiso responde 403 Sin permiso. Los GET públicos tienen un microcaché de 5 s y el límite es de 1000 pedidos por minuto por IP.
 
 Acceso: **Pública** (sin sesión; en algunas la sesión es opcional), **Sesión** (cualquier persona logueada), **Partido** (sesión y ser mesa, árbitro u organización de ese partido) y **Organización** (rol ADMIN).
 
-La rama docs/api-sprint4 tiene un OpenAPI y una colección de Postman del 31/10 (121 operaciones), pero no incluyen lo cargado después: quita de puntos a equipos, sanciones sin partido, Prode, Ranking, /me/stats ni /sanciones-publicas. Esta tabla sale del código de la rama main.
+El OpenAPI 3 y la colección de Postman están en backend/docs (openapi.json, openapi.yaml, postman_collection.json y postman_environment.json), actualizados el 27/11/2026 con las 183 operaciones, incluidas notificaciones y vinculación de cuentas. La rama docs/api-sprint4 conserva una versión del 31/10 (121 operaciones) que quedó desactualizada. Esta tabla sale del código de la rama main.
 
 ### Cuenta y sesión
 
@@ -319,6 +327,10 @@ El reloj se sincroniza por Socket.IO con eventos de prefijo match:; el token de 
 | match:action                 | Control               | Quién hizo qué (por ejemplo "Pausado por Pérez"), con action, by y at                                                                 |
 | match:tableFree              | Control               | La mesa quedó libre: la persona que la tenía salió o se desconectó 15 s                                                               |
 | match:error                  | Quien lo originó      | Error con matchId y message (partido inexistente, sin asignación, demasiadas salas)                                                   |
+| match:attendance             | Pública               | Cambió la asistencia de jugadores de un partido (matchId); refrescar la lista                                                         |
+| match:sanctions              | Pública               | Cambiaron las sanciones de un partido (matchId e items)                                                                               |
+| tournament:updated           | Feed                  | Un torneo se pausó o reanudó (tournamentId y pausedAt)                                                                                |
+| notif:new                    | Sala propia user:<id> | Llegó un aviso nuevo a la campana de esa persona                                                                                      |
 
 Si Render se reinicia, el reloj se recupera desde la tabla MatchClock en pausa y la mesa lo reanuda a mano.
 
