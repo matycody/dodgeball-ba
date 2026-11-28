@@ -164,100 +164,136 @@ La organización (rol ADMIN) tiene acceso a todo el menú.
 
 Pantallas de referencia de la aplicación, numeradas como se citan en el texto.
 
+### Captura 1a: Bienvenida (primera visita)
+
+<img src="img/manual/image1.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 1a: Bienvenida (primera visita)" />
+
 ### Captura 1: Inicio sin sesión
 
-<img src="img/manual/image1.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 1: Inicio" />
+<img src="img/manual/image2.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 1: Inicio sin sesión" />
 
 ### Captura 2: Menú lateral
 
-<img src="img/manual/image2.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 2: Menú lateral" />
+<img src="img/manual/image3.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 2: Menú lateral" />
 
 ### Captura 3: Iniciar sesión
 
-<img src="img/manual/image3.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 3: Login" />
+<img src="img/manual/image4.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 3: Iniciar sesión" />
 
-### Captura 4: Crear cuenta (mail)
+### Captura 4: Crear cuenta (elección y mail)
 
-<img src="img/manual/image4.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 4: Registro" />
+<img src="img/manual/image5.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 4: Crear cuenta (elección y mail)" />
 
-### Captura 4b: Crear cuenta (usuario y contraseña)
+<img src="img/manual/image6.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 4: Crear cuenta (elección y mail)" />
 
-<img src="img/manual/image5.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 4b: Elegir contraseña" />
+### Captura 4b: Crear cuenta (código, contraseña y datos de jugador)
+
+<img src="img/manual/image7.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 4b: Crear cuenta (código, contraseña y datos de jugador)" />
+
+<img src="img/manual/image8.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 4b: Crear cuenta (código, contraseña y datos de jugador)" />
 
 ### Captura 4c: Primera vez, elegir favoritos
 
-<img src="img/manual/image6.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 4c: Elegir favoritos" />
+<img src="img/manual/image9.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 4c: Primera vez, elegir favoritos" />
+
+<img src="img/manual/image10.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 4c: Primera vez, elegir favoritos" />
 
 ### Captura 5: Perfil
 
-<img src="img/manual/image7.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 5: Perfil" />
+<img src="img/manual/image11.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 5: Perfil" />
 
 ### Captura 6: Partido en vivo
 
-<img src="img/manual/image8.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 6: Partido" />
+<img src="img/manual/image12.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 6: Partido en vivo" />
+
+### Captura 6b: Información del partido (pestaña Info)
+
+<img src="img/manual/image13.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 6b: Información del partido (pestaña Info)" />
+
+### Captura 6c: Reportar un problema
+
+<img src="img/manual/image14.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 6c: Reportar un problema" />
 
 ### Captura 7: Clasificación de un torneo
 
-<img src="img/manual/image9.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 7: Clasificación" />
+<img src="img/manual/image15.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 7: Clasificación de un torneo" />
 
 ### Captura 8: Ranking
 
-<img src="img/manual/image10.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 8: Ranking" />
+<img src="img/manual/image16.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 8: Ranking" />
 
 ### Captura 9: Sedes
 
-<img src="img/manual/image11.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 9: Sedes" />
+<img src="img/manual/image17.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 9: Sedes" />
 
 ### Captura 10: Favoritos
 
-<img src="img/manual/image12.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 10: Favoritos" />
+<img src="img/manual/image18.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 10: Favoritos" />
 
 ### Captura 11: Predicciones
 
-<img src="img/manual/image13.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 11: Predicciones" />
+<img src="img/manual/image19.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 11: Predicciones" />
 
-### Captura 12: Plantel de mi equipo (jugador)
+### Captura 12: Mis equipos y plantel (jugador)
 
-<img src="img/manual/image14.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 12: Plantel" />
+<img src="img/manual/image20.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 12: Mis equipos y plantel (jugador)" />
+
+<img src="img/manual/image21.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 12: Mis equipos y plantel (jugador)" />
 
 ### Captura 13: Mis estadísticas (jugador)
 
-<img src="img/manual/image15.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 13: Mis estadísticas" />
+<img src="img/manual/image22.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 13: Mis estadísticas (jugador)" />
 
-### Captura 14: Mis asignaciones (mesa)
+### Captura 14: Asignaciones (árbitro y mesa)
 
-<img src="img/manual/image16.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 14: Mis asignaciones" />
+<img src="img/manual/image23.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 14: Asignaciones (árbitro y mesa)" />
 
 ### Captura 15: Control de mesa
 
-<img src="img/manual/image17.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 15: Relojes" />
+<img src="img/manual/image24.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 15: Control de mesa" />
 
-<img src="img/manual/image18.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 15: Fin de set, mesa y tiempo muerto" />
-
-<img src="img/manual/image19.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 15: Sanciones" />
+<img src="img/manual/image25.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 15: Control de mesa" />
 
 ### Captura 16: Dashboard de canchas (organización)
 
-<img src="img/manual/image20.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 16: Dashboard de canchas" />
+<img src="img/manual/image26.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 16: Dashboard de canchas (organización)" />
+
+<img src="img/manual/image27.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 16: Dashboard de canchas (organización)" />
 
 ### Captura 17: Armar jornada
 
-<img src="img/manual/image21.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 17: Armar jornada" />
+<img src="img/manual/image28.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 17: Armar jornada" />
 
-<img src="img/manual/image22.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 17: Grilla de canchas y horarios" />
+<img src="img/manual/image29.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 17: Armar jornada" />
 
 ### Captura 18: Torneos
 
-<img src="img/manual/image23.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 18: Nuevo torneo" />
+<img src="img/manual/image30.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 18: Torneos" />
 
-<img src="img/manual/image24.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 18: Pausar, reiniciar y cerrar torneo" />
+<img src="img/manual/image31.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 18: Torneos" />
 
 ### Captura 19: Departamento de sanciones
 
-<img src="img/manual/image25.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 19: Sanciones" />
+<img src="img/manual/image32.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 19: Departamento de sanciones" />
 
 ### Captura 20: Aviso de conexión
 
-<img src="img/manual/image26.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 20: Sin conexión" />
+<img src="img/manual/image33.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 20: Aviso de conexión" />
 
-<img src="img/manual/image27.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 20: Conexión recuperada" />
+<img src="img/manual/image34.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 20: Aviso de conexión" />
+
+### Captura 21: Notificaciones (campana y pantalla de ajustes)
+
+<img src="img/manual/image35.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 21: Notificaciones (campana y pantalla de ajustes)" />
+
+<img src="img/manual/image36.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 21: Notificaciones (campana y pantalla de ajustes)" />
+
+### Captura 22: Usuarios y roles (organización)
+
+<img src="img/manual/image37.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 22: Usuarios y roles (organización)" />
+
+<img src="img/manual/image38.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 22: Usuarios y roles (organización)" />
+
+### Captura 23: Vinculación de cuentas
+
+<img src="img/manual/image39.jpeg" style="width:3.78254in;height:8.2in" alt="Captura 23: Vinculación de cuentas" />

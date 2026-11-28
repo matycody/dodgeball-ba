@@ -11,7 +11,6 @@
 | [pruebas.md](pruebas.md) | Vitest, E2E con Playwright, carga y estrés |
 | [informe-pruebas-estres.md](informe-pruebas-estres.md) | Informe completo de las pruebas de estrés post Sprint 4 |
 | [informe-estructura-pps.pdf](informe-estructura-pps.pdf) | Informe de estructura del proyecto |
-| [bitacora/](bitacora/) | Informes por sprint (Sprint 4 hasta ahora) |
 
 URLs de producción: frontend https://dodgeball-ba.vercel.app · backend https://dodgeball-ba.onrender.com
 
