@@ -43,4 +43,4 @@ Una historia está terminada cuando: funciona en local y cumple el criterio de a
 
 ## Estado y pendiente
 - Entrega y defensa final: sábado 05/12/2026 (absorbe la Entrega 7). Producción estable, claves rotadas. Pendiente: activar la protección de `main`.
-- Pendiente (posterior a la entrega): estadísticas de quemadas y catches, alinear automatismos con el reglamento WDBF 2026, limpiar usuarios y fichas demo de producción, pruebas de estrés largas, filtros de build en Render y dominio propio. Ver `docs/bitacora/`.
+- Pendiente (posterior a la entrega): estadísticas de quemadas y catches, alinear automatismos con el reglamento WDBF 2026, limpiar usuarios y fichas demo de producción, pruebas de estrés largas, filtros de build en Render y dominio propio.

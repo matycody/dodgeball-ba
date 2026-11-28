@@ -38,7 +38,6 @@ Todo está en [`docs/`](docs/README.md):
 | [Sentry](docs/sentry.md) | Monitoreo de errores |
 | [Pruebas](docs/pruebas.md) | Vitest, E2E, carga y estrés |
 | [Informe de estrés](docs/informe-pruebas-estres.md) | Resultados de las pruebas de carga y estrés (06/11 y 24/11) |
-| [Bitácora](docs/bitacora/) | Informes por sprint |
 
 ## Levantar el proyecto en local
 Hace falta **Git** y **Node.js 24 (LTS)**. El backend corre en el puerto 3001 y el frontend en el 5173, cada uno en su terminal.
