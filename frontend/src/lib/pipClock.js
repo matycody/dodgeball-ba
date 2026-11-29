@@ -302,6 +302,9 @@ export async function startPip(getState, onClose) {
   } catch (e) {
     const info = ' [' + [e?.name, e?.message].filter(Boolean).join(': ') + ' | modo=' + video.webkitPresentationMode + ' ready=' + video.readyState + ' video=' + stream.getVideoTracks().length + ' audio=' + stream.getAudioTracks().length + (fresh ? ' sin-precarga' : '') + ']'
     stop()
+    // iOS no deja el PiP en las apps instaladas en la pantalla de inicio (sí en Safari): se avisa en vez de mostrar el error técnico
+    const standalone = typeof navigator !== 'undefined' && (navigator.standalone === true || (typeof matchMedia === 'function' && matchMedia('(display-mode: standalone)').matches))
+    if (standalone && typeof video.webkitSetPresentationMode === 'function') throw new Error('iOS no permite el reloj flotante en la app instalada. Abrí la página desde Safari para usarlo.')
     throw new Error('No se pudo fijar el reloj' + info)
   }
   return { stop }
