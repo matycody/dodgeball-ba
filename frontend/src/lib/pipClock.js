@@ -210,8 +210,9 @@ function createSurface() {
   video.style.cssText = 'position:fixed;left:0;bottom:0;width:160px;height:116px;opacity:0.01;pointer-events:none;z-index:-1'
   const stream = canvas.captureStream(10)
   let audioCtx = null
-  if (!hasStd()) {
-    // Safari viejo: se le suma una pista de audio en silencio (el video sigue silenciado)
+  {
+    // Safari de iPhone rechaza el PiP ("does not support the Picture-in-Picture mode") si el video no tiene pista de audio:
+    // se le suma una en silencio (el video sigue silenciado)
     try {
       const AC = window.AudioContext || window.webkitAudioContext
       if (AC) {
@@ -256,6 +257,7 @@ export async function startPip(getState, onClose) {
   const { ctx, video, stream, audioCtx, idle } = warm ?? createSurface()
   clearInterval(idle)
   warm = null
+  try { audioCtx?.resume() } catch { /* sin audio */ }
   draw(ctx, getState())
 
   let done = false
@@ -286,9 +288,13 @@ export async function startPip(getState, onClose) {
       try {
         await video.requestPictureInPicture()
       } catch (e) {
-        if (!fresh) throw e
-        await playing // video recién creado, sin metadatos todavía: se reintenta cuando ya cargó
-        await video.requestPictureInPicture()
+        // Safari de iPhone: si la API estándar lo rechaza, se prueba la propia de WebKit
+        if (typeof video.webkitSetPresentationMode === 'function') await enterWebkitPip(video, playing)
+        else if (!fresh) throw e
+        else {
+          await playing // video recién creado, sin metadatos todavía: se reintenta cuando ya cargó
+          await video.requestPictureInPicture()
+        }
       }
     } else {
       await enterWebkitPip(video, playing)
