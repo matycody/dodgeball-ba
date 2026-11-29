@@ -3,14 +3,14 @@ const { computeStandingsMany } = require('./standings');
 const { memo } = require('../lib/memo');
 const { briefErr } = require('../lib/briefErr');
 
-// equipo|modalidad|rama -> hasta 5 resultados (V/E/D) del más nuevo al más viejo, para todos los equipos
+// equipo|modalidad|rama y T|equipo|torneo -> hasta 5 resultados (V/E/D) del más nuevo al más viejo, para todos los equipos
 async function loadResultsByKey() {
   const finished = await prisma.match.findMany({
     // Solo la última temporada y media: con los años la lectura no crece sin límite (la forma son los últimos 5 de cada equipo)
     where: { status: 'FINISHED', hiddenAt: null, OR: [{ finishedAt: null }, { finishedAt: { gte: new Date(Date.now() - 540 * 864e5) } }] },
     orderBy: [{ finishedAt: 'desc' }, { scheduledAt: 'desc' }],
     take: 6000,
-    select: { teamAId: true, teamBId: true, modality: true, branch: true, sets: { select: { winnerTeamId: true } } },
+    select: { teamAId: true, teamBId: true, modality: true, branch: true, tournamentId: true, sets: { select: { winnerTeamId: true } } },
   });
   const byKey = new Map();
   for (const f of finished) {
@@ -24,16 +24,21 @@ async function loadResultsByKey() {
     }
     for (const [id, mine, theirs] of [[f.teamAId, a, b], [f.teamBId, b, a]]) {
       if (!id) continue;
-      const k = id + '|' + f.modality + '|' + f.branch;
-      const list = byKey.get(k) ?? [];
-      if (list.length < 5) { list.push(mine > theirs ? 'V' : mine === theirs ? 'E' : 'D'); byKey.set(k, list); }
+      const r = mine > theirs ? 'V' : mine === theirs ? 'E' : 'D';
+      // Por modalidad y rama (partidos sin torneo) y, aparte, por torneo: en un partido de torneo la forma es solo la de ese torneo
+      for (const k of [id + '|' + f.modality + '|' + f.branch, f.tournamentId ? 'T|' + id + '|' + f.tournamentId : null]) {
+        if (!k) continue;
+        const list = byKey.get(k) ?? [];
+        if (list.length < 5) { list.push(r); byKey.set(k, list); }
+      }
     }
   }
   return byKey;
 }
 
-// "Últimas": resultados de los últimos 5 partidos terminados de cada equipo, separados por modalidad y rama
-// (Foam y Cloth, o rama Mixto y Masculino, nunca se mezclan). Orden: del más viejo al más nuevo.
+// "Últimas": resultados de los últimos 5 partidos terminados de cada equipo. En un partido de torneo cuentan solo los de ese
+// torneo (arranca de cero, como la tabla de posiciones); en un amistoso, los de su modalidad y rama (Foam y Cloth, o rama
+// Mixto y Masculino, nunca se mezclan). Orden: del más viejo al más nuevo.
 async function formsFor(matches) {
   const out = new Map();
   // Posición actual en la tabla de su zona (se recalcula en cada consulta: refleja la tabla de hoy, no la de cuando se jugó)
@@ -43,7 +48,8 @@ async function formsFor(matches) {
   // Resultados recientes de todos los equipos: se calculan una sola vez y se comparten entre todos los listados (memoria corta)
   const [ranks, byKey] = await Promise.all([ranksP, memo('forms|all', loadResultsByKey)]);
   for (const m of matches) {
-    const get = (t) => (t?.id ? [...(byKey.get(t.id + '|' + m.modality + '|' + m.branch) ?? [])].reverse() : []);
+    const tid = m.tournament?.id ?? m.tournamentId ?? null;
+    const get = (t) => (t?.id ? [...(byKey.get(tid ? 'T|' + t.id + '|' + tid : t.id + '|' + m.modality + '|' + m.branch) ?? [])].reverse() : []);
     const rk = ranks.get(m.id);
     out.set(m.id, { A: get(m.teamA), B: get(m.teamB), rankA: rk?.A ?? null, rankB: rk?.B ?? null });
   }
