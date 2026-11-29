@@ -323,7 +323,8 @@ export default function MatchSpectator({ m, tick, over, notice, onCloseNotice, s
           )}
           <PredictBox matchId={m.id} teamA={m.teamA} teamB={m.teamB} />
           <ScoreTimeline m={m} sanctions={sanctions ?? []} timeouts={timeouts} />
-          <Details m={m} staffOnly />
+          {/* antes del partido el resumen queda corto: se muestra la información completa (fecha, modalidad, reglas, árbitros y mesa, cancha) */}
+          <Details m={m} staffOnly={m.status !== 'READY' && m.status !== 'SCHEDULED'} />
         </div>
       )}
       {tab === 'alineacion' && <MatchRoster teamA={m.teamA} teamB={m.teamB} branch={m.branch} matchId={m.id} sanctions={{ items: sanctions, tick }} />}
