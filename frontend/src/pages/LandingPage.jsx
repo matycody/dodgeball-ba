@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { UserPlus, LogIn, Clock, Trophy, Medal, Swords, Heart, Zap, ArrowRight, Timer } from 'lucide-react'
+import { UserPlus, LogIn, Clock, Trophy, Medal, Swords, Heart, Zap, ArrowRight, Timer, Smartphone } from 'lucide-react'
 import { useMatchesFeed } from '../hooks/useMatchesFeed'
 import { useMatchesStore } from '../stores/matchesStore'
 import { useAuthStore } from '../stores/authStore'
@@ -9,6 +9,7 @@ import TeamBadge from '../components/TeamBadge'
 import AuthBackground from '../components/AuthBackground'
 import Reveal from '../components/Reveal'
 import ThemeSwitch from '../components/ThemeSwitch'
+import InstallVideoButton, { INSTALL_VIDEO_URL } from '../components/InstallVideoButton'
 import { useReveal, useCountUp } from '../hooks/useReveal'
 import { api } from '../lib/api'
 import { phaseCmp } from '../lib/format'
@@ -87,6 +88,7 @@ export default function LandingPage() {
             <span className="hidden whitespace-nowrap text-base font-extrabold tracking-tight sm:inline">Dodgeball BA</span>
           </div>
           <div className="flex items-center gap-2">
+            <InstallVideoButton />
             <ThemeSwitch />
             <Link to="/login" className="login-glass e-lift e-press flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold text-accent"><LogIn size={16} /> Ingresar</Link>
           </div>
@@ -109,6 +111,7 @@ export default function LandingPage() {
                 <Link to="/registro" className="e-shine e-lift e-press col-span-2 flex items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3.5 text-sm font-extrabold text-black"><UserPlus size={17} /> Crear mi cuenta</Link>
                 <button type="button" onClick={enter} className="login-glass e-lift e-press flex items-center justify-center gap-2 rounded-xl px-3 py-3.5 text-sm font-extrabold">Modo visitante <ArrowRight size={16} /></button>
                 <Link to="/cronometro" className="login-glass e-lift e-press flex items-center justify-center gap-2 rounded-xl px-3 py-3.5 text-sm font-extrabold"><Timer size={17} className="text-accent" /> Cronómetro offline</Link>
+                <a href={INSTALL_VIDEO_URL} target="_blank" rel="noopener noreferrer" className="login-glass e-lift e-press col-span-2 flex items-center justify-center gap-2 rounded-xl px-3 py-3.5 text-sm font-extrabold"><Smartphone size={17} className="text-accent" /> Cómo instalarla en tu celular</a>
               </div>
             </div>
 

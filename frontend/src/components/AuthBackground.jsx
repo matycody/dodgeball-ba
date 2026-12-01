@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
+import InstallVideoButton from './InstallVideoButton'
 import ThemeSwitch from './ThemeSwitch'
 
 // Cancha vista desde arriba, a pantalla completa: borde, línea central y las dos líneas de ataque (punteadas), y dos rayos de luz que recorren el borde.
@@ -63,7 +64,7 @@ export function AuthLayout() {
       </div>
       {/* Modo claro u oscuro desde el principio (la bienvenida de primer ingreso ya tiene "Omitir" arriba a la derecha) */}
       {pathname !== '/bienvenida' && (
-        <div className="fixed right-4 top-[calc(0.75rem+env(safe-area-inset-top))] z-20"><ThemeSwitch /></div>
+        <div className="fixed right-4 top-[calc(0.75rem+env(safe-area-inset-top))] z-20 flex items-center gap-2"><InstallVideoButton /><ThemeSwitch /></div>
       )}
     </>
   )
