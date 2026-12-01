@@ -25,6 +25,8 @@ export default function NotifBell() {
   useEffect(() => {
     const base = document.title.replace(/^\(\d+\)\s*/, '')
     document.title = unread ? '(' + unread + ') ' + base : base
+    // al salir de sesión la campana se desmonta: el título no puede quedar con el número
+    return () => { document.title = document.title.replace(/^\(\d+\)\s*/, '') }
   }, [unread])
 
   useEffect(() => {
