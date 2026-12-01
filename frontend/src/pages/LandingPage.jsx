@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { UserPlus, LogIn, Clock, Trophy, Medal, Swords, Heart, Zap, ArrowRight, Timer, Smartphone } from 'lucide-react'
+import { UserPlus, LogIn, Clock, Trophy, Medal, Swords, Heart, Zap, ArrowRight, Timer, Download } from 'lucide-react'
 import { useMatchesFeed } from '../hooks/useMatchesFeed'
 import { useMatchesStore } from '../stores/matchesStore'
 import { useAuthStore } from '../stores/authStore'
@@ -111,7 +111,7 @@ export default function LandingPage() {
                 <Link to="/registro" className="e-shine e-lift e-press col-span-2 flex items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3.5 text-sm font-extrabold text-black"><UserPlus size={17} /> Crear mi cuenta</Link>
                 <button type="button" onClick={enter} className="login-glass e-lift e-press flex items-center justify-center gap-2 rounded-xl px-3 py-3.5 text-sm font-extrabold">Modo visitante <ArrowRight size={16} /></button>
                 <Link to="/cronometro" className="login-glass e-lift e-press flex items-center justify-center gap-2 rounded-xl px-3 py-3.5 text-sm font-extrabold"><Timer size={17} className="text-accent" /> Cronómetro offline</Link>
-                <a href={INSTALL_VIDEO_URL} target="_blank" rel="noopener noreferrer" className="login-glass e-lift e-press col-span-2 flex items-center justify-center gap-2 rounded-xl px-3 py-3.5 text-sm font-extrabold"><Smartphone size={17} className="text-accent" /> Cómo instalarla en tu celular</a>
+                <a href={INSTALL_VIDEO_URL} target="_blank" rel="noopener noreferrer" className="login-glass e-lift e-press col-span-2 flex items-center justify-center gap-2 rounded-xl px-3 py-3.5 text-sm font-extrabold"><Download size={17} className="text-accent" /> Cómo instalarla en tu celular</a>
               </div>
             </div>
 
