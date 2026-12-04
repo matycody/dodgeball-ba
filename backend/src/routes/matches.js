@@ -1061,6 +1061,7 @@ router.post('/:id/assignments', ...admin, async (req, res) => {
 
     const created = await prisma.matchAssignment.create({ data });
     notifyAssignment(match.id, created, 'assigned');
+    await notifyMatch(req.app.get('io'), match.id); // los paneles abiertos ven la asignación al instante
     // mesa: si ya había predicho este partido, su predicción se anula (árbitro: se anula recién al cerrar)
     if (data.function === 'TABLE') await voidPredictionsOfTable(match.id, data).catch((e) => console.error('[prode] asignado', e));
     res.status(201).json(created);

@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { api } from '../lib/api'
 import { socket } from '../sockets/socket'
+import { useAuthStore } from './authStore'
 
 // Avisos de la campana: se cargan al entrar y llegan en vivo por el socket (sala propia de la cuenta)
 let wired = false
@@ -36,6 +37,8 @@ export const useNotifStore = create((set, get) => ({
     if (wired) return
     wired = true
     socket.on('notif:new', (n) => {
+      // Solicitud resuelta o cuenta vinculada: cambian los roles y el menú, se actualizan al instante
+      if (/^(request_approved|request_rejected|linked)/.test(n.type ?? '')) useAuthStore.getState().refreshUser()
       set((s) => (s.items.some((x) => x.id === n.id) ? s : { items: [n, ...s.items].slice(0, 50), unread: s.unread + 1 }))
     })
     socket.on('connect', () => get().load())

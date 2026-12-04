@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { CalendarDays } from 'lucide-react'
 import { api } from '../lib/api'
+import useNotifRefresh from '../hooks/useNotifRefresh'
 import { BRANCH, fmtWhen, normMatch } from '../lib/format'
 import TeamBadge from '../components/TeamBadge'
 import { ErrorCard } from '../components/ui'
@@ -43,9 +44,9 @@ export default function MiEquipoPage() {
   const [next, setNext] = useState({}) // key equipo+rama -> partido | null
   const [err, setErr] = useState('')
 
-  useEffect(() => {
-    api('GET', '/me/profile').then((d) => setTeams(d.profile?.teams ?? [])).catch((e) => setErr(e.message))
-  }, [])
+  const loadTeams = () => api('GET', '/me/profile').then((d) => setTeams(d.profile?.teams ?? [])).catch((e) => setErr(e.message))
+  useEffect(() => { loadTeams() }, [])
+  useNotifRefresh(['request_', 'linked'], loadTeams)
 
   // Próximo partido de cada equipo en la rama que representa
   useEffect(() => {

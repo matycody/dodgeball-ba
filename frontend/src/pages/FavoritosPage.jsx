@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Plus, X, ChevronDown } from 'lucide-react'
 import { api } from '../lib/api'
+import useNotifRefresh from '../hooks/useNotifRefresh'
 import TeamBadge from '../components/TeamBadge'
 import MatchRow from '../components/MatchRow'
 import FavHeart from '../components/FavHeart'
@@ -43,12 +44,14 @@ export default function FavoritosPage() {
     api('GET', '/favorites').then(setFavs).catch((e) => setErr(e.message))
   }, [favTeams, favTours, favPlayers])
 
+  const [calTick, setCalTick] = useState(0)
+  useNotifRefresh(['match_'], () => setCalTick((t) => t + 1))
   useEffect(() => {
     const iso = (d) => new Date(Date.now() + d * 864e5).toLocaleDateString('en-CA')
     api('GET', '/matches?status=LIVE,READY,SCHEDULED,SUSPENDED,FINISHED&limit=200&from=' + iso(-BACK) + '&to=' + iso(AHEAD))
       .then((r) => setCal(r.map(normMatch)))
       .catch((e) => setErr(e.message))
-  }, [])
+  }, [calTick])
 
   // El catálogo para sumar favoritos solo se pide al abrir el "+"
   useEffect(() => {

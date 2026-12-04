@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { api } from '../lib/api'
+import useNotifRefresh from '../hooks/useNotifRefresh'
 import { normMatch, phaseCmp } from '../lib/format'
 import MatchCard from '../components/MatchCard'
 import MatchRow from '../components/MatchRow'
@@ -29,6 +30,8 @@ export default function MisPartidosPage() {
   const [team, setTeam] = useState('all')
   const [moreDone, setMoreDone] = useState(false)
 
+  const [tick, setTick] = useState(0)
+  useNotifRefresh(['request_', 'linked', 'match_'], () => setTick((t) => t + 1))
   useEffect(() => {
     let alive = true
     api('GET', '/me/profile')
@@ -48,7 +51,7 @@ export default function MisPartidosPage() {
       })
       .catch((e) => { if (alive) setErr(e.message) })
     return () => { alive = false }
-  }, [])
+  }, [tick])
 
   // Equipos distintos (un mismo equipo puede estar en dos ramas)
   const distinct = useMemo(() => [...new Map(teams.map((t) => [t.teamId, t])).values()], [teams])

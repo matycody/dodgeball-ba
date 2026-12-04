@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import BackLink from '../../components/BackLink'
 import { ChevronLeft, Pencil, X } from 'lucide-react'
 import { api } from '../../lib/api'
+import { socket } from '../../sockets/socket'
 import { Btn, Alert, inputCls } from '../../components/ui'
 import MatchForm from '../../components/MatchForm'
 import StatusPill from '../../components/StatusPill'
@@ -112,6 +113,16 @@ export default function AdminMatchPage() {
   useEffect(() => { setDelIds([]); setAdds([]) }, [id])
 
   const load = () => api('GET', '/matches/' + id).then(setM).catch((e) => setErr(e.message))
+  // Si otro admin asigna o saca árbitro/mesa (o cambia el partido), se actualiza solo. Sin tocar lo que se está editando acá.
+  useEffect(() => {
+    const sub = () => socket.emit('matches:subscribe')
+    const onUpd = (p) => { if ((p?.id ?? p?.matchId) === id) load() }
+    socket.connect()
+    if (socket.connected) sub()
+    socket.on('connect', sub)
+    socket.on('match:updated', onUpd)
+    return () => { socket.off('connect', sub); socket.off('match:updated', onUpd); socket.emit('matches:unsubscribe') }
+  }, [id])
   useEffect(() => {
     load()
     api('GET', '/tournaments').then(setTournaments).catch(() => {})

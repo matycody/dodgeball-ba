@@ -5,6 +5,7 @@ import { resetTours } from '../stores/tourStore'
 import { startTour } from '../lib/tours'
 import { api, apiUploadPhoto } from '../lib/api'
 import { useAuthStore } from '../stores/authStore'
+import useNotifRefresh from '../hooks/useNotifRefresh'
 import { BRANCH } from '../lib/format'
 import { roleLabel } from '../lib/navConfig'
 import PersonName from '../components/PersonName'
@@ -44,6 +45,7 @@ export default function PerfilPage() {
 
   const load = () => api('GET', '/me/profile').then(setData).catch((e) => setErr(e.message))
   useEffect(() => { load() }, [])
+  useNotifRefresh(['request_', 'linked'], () => { load(); refreshProfile() })
 
   const p = data?.profile
   useEffect(() => {

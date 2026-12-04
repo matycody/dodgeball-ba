@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Mail, IdCard, Shirt, Check, X, TriangleAlert } from 'lucide-react'
 import { api } from '../../lib/api'
+import useNotifRefresh from '../../hooks/useNotifRefresh'
 import { Alert } from '../../components/ui'
 import { useConfirm } from '../../components/ConfirmProvider'
 
@@ -23,6 +24,7 @@ export default function SolicitudesPanel({ onChange }) {
 
   const load = () => api('GET', '/player-requests?status=' + status).then(setList).catch((e) => setErr(e.message))
   useEffect(() => { setList(null); load() }, [status])
+  useNotifRefresh(['request_'], load)
 
   async function act(fn) {
     setBusy(true); setErr('')

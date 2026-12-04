@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../lib/api'
 import { useAuthStore } from '../stores/authStore'
+import useNotifRefresh from '../hooks/useNotifRefresh'
 
 // Aviso para cuentas sin perfil: pide el alta, muestra "en revisión" o el motivo del rechazo
 export default function PlayerRequestBanner({ cta = false }) {
@@ -9,9 +10,9 @@ export default function PlayerRequestBanner({ cta = false }) {
   const [req, setReq] = useState(undefined)
   const need = user && !user.profileId && !(user.roles ?? []).length
 
-  useEffect(() => {
-    if (need) api('GET', '/player-requests/mine').then(setReq).catch(() => setReq(null))
-  }, [need])
+  const loadReq = () => { if (need) api('GET', '/player-requests/mine').then(setReq).catch(() => setReq(null)) }
+  useEffect(loadReq, [need])
+  useNotifRefresh(['request_', 'linked'], loadReq, !!need)
 
   if (!need || req === undefined) return null
   if (!req && !cta) return null // invitados: sin aviso salvo en el Perfil

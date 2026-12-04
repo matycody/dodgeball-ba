@@ -60,6 +60,18 @@ export const useAuthStore = create((set, get) => ({
   },
   refreshPhoto: () => get().refreshProfile(),
 
+  // Recarga en silencio roles y menú (por ejemplo cuando aprueban la solicitud de jugador o vinculan la cuenta)
+  refreshUser: async () => {
+    if (!get().session) return
+    try {
+      const me = await api('GET', '/me')
+      set({ user: me.user, menu: me.menu ?? [] })
+      get().refreshProfile()
+    } catch {
+      // sin conexión: queda lo que había
+    }
+  },
+
   // Con sesión: GET /me crea/vincula el usuario local y devuelve roles + menú
   syncSession: async (session) => {
     clearInterval(profileTimer)

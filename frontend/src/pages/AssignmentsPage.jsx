@@ -148,8 +148,11 @@ export default function AssignmentsPage({ history = false }) {
   const [sel, setSel] = useState(params.get('tab') === 'mesa' ? 'mesa' : params.get('tab') === 'arbitro' ? 'arbitro' : null)
 
   useEffect(() => {
-    api('GET', '/me/assignments').then(setList).catch((e) => setError(e.message))
-    const sub = () => socket.emit('matches:subscribe')
+    const load = () => api('GET', '/me/assignments').then(setList).catch((e) => setError(e.message))
+    load()
+    const sub = () => { socket.emit('matches:subscribe'); load() } // al reconectar también recarga, por si hubo cambios mientras estaba caído
+    // Aviso en vivo de asignación (te asignaron / te sacaron): recarga la lista sin tener que refrescar la página
+    const onNotif = (n) => { if (String(n?.type ?? '').startsWith('assignment_')) load() }
     const onUpdated = (p) => {
       const u = normMatch(p)
       setList((prev) => prev && prev.map((a) => (a.match.id === u.id ? { ...a, match: { ...a.match, ...u } } : a)))
@@ -158,9 +161,11 @@ export default function AssignmentsPage({ history = false }) {
     if (socket.connected) sub()
     socket.on('connect', sub)
     socket.on('match:updated', onUpdated)
+    socket.on('notif:new', onNotif)
     return () => {
       socket.off('connect', sub)
       socket.off('match:updated', onUpdated)
+      socket.off('notif:new', onNotif)
       socket.emit('matches:unsubscribe')
     }
   }, [])
