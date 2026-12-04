@@ -44,7 +44,7 @@ function LiveMatchCard({ m, featured = false, to, badge }) {
       <div className={'flex items-center justify-between gap-3 md:relative md:justify-center ' + (pip.canPin ? 'pr-8 md:pr-0' : '')}>
         {/* En PC el lugar va centrado (la pastilla a la izquierda y el pin a la derecha, sin empujarlo al borde) */}
         <span className="-ml-2 shrink-0 md:absolute md:left-0"><StatusPill status={m.status} /></span>
-        <span className="min-w-0 truncate text-sm text-muted md:px-28">{m.venue ? m.venue.name + ' · ' : ''}{courtLabel(m.court)}</span>
+        <span className="min-w-0 flex-1 text-balance text-center text-sm leading-snug text-muted md:truncate md:px-28">{m.venue ? m.venue.name + ' · ' : ''}{courtLabel(m.court)}</span>
       </div>
       {m.phase?.label && (
         <p className="mt-2 text-center text-xs font-bold uppercase tracking-widest text-accent">
