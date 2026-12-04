@@ -84,11 +84,10 @@ function buildTable(stage, t, matches, criteria, penalties = []) {
 
   const when = (m) => (m.finishedAt ?? m.scheduledAt ? new Date(m.finishedAt ?? m.scheduledAt).getTime() : 0)
   for (const m of [...matches].sort((x, y) => when(x) - when(y))) {
-    const r = matchResult(m);
-    if (!r) {
-      matchesWithoutSets++;
-      continue;
-    }
+    // Un partido finalizado sin ningún set decidido (0-0) es un empate: suma como jugado, igual que en la racha de las tarjetas
+    const decided = matchResult(m);
+    if (!decided) matchesWithoutSets++;
+    const r = decided ?? { setsA: 0, setsB: 0 };
     const a = rows.get(m.teamAId);
     const b = rows.get(m.teamBId);
     if (!a || !b) continue;
