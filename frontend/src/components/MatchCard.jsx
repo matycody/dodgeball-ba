@@ -41,10 +41,11 @@ function LiveMatchCard({ m, featured = false, to, badge }) {
       to={to ?? '/partido/' + m.id}
       className={'block rounded-3xl border bg-surface p-5 ' + statusBorder(m.status, featured ? 'border-live/40' : 'border-line')}
     >
-      <div className={'flex items-center justify-between gap-3 md:relative md:justify-center ' + (pip.canPin ? 'pr-8 md:pr-0' : '')}>
-        {/* En PC el lugar va centrado (la pastilla a la izquierda y el pin a la derecha, sin empujarlo al borde) */}
-        <span className="-ml-2 shrink-0 md:absolute md:left-0"><StatusPill status={m.status} /></span>
-        <span className="min-w-0 flex-1 text-balance text-center text-sm leading-snug text-muted md:truncate md:px-28">{m.venue ? m.venue.name + ' · ' : ''}{courtLabel(m.court)}</span>
+      {/* Celular: la pastilla arriba a la izquierda (el pin a la derecha) y el lugar centrado debajo, completo.
+          PC: todo en una fila, con el lugar centrado entre la pastilla y el pin. */}
+      <div className="md:relative md:flex md:justify-center">
+        <span className="-ml-2 block w-fit md:absolute md:left-0"><StatusPill status={m.status} /></span>
+        <p className="mt-1.5 text-balance text-center text-sm leading-snug text-muted md:mt-0 md:truncate md:px-28">{m.venue ? m.venue.name + ' · ' : ''}{courtLabel(m.court)}</p>
       </div>
       {m.phase?.label && (
         <p className="mt-2 text-center text-xs font-bold uppercase tracking-widest text-accent">
