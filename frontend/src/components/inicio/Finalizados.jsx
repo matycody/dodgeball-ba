@@ -50,7 +50,7 @@ function Torneo({ t, onBack }) {
           <h2 className="text-xs font-bold uppercase tracking-widest text-muted">
             {g.title}{g.date ? ' · ' + fecha(g.date) : ''} · {g.list.length} {g.list.length === 1 ? 'partido' : 'partidos'}
           </h2>
-          {g.list.map((m) => <MatchCard key={m.id} m={m} />)}
+          <div className="space-y-3 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0 xl:grid-cols-3">{g.list.map((m) => <MatchCard key={m.id} m={m} />)}</div>
         </div>
       ))}
     </div>
@@ -98,7 +98,7 @@ function PorJornada() {
               <span className="min-w-0">{dayTitle(k)} · {ms.length} {ms.length === 1 ? 'partido' : 'partidos'}</span>
               <ChevronDown size={18} className={'shrink-0 transition-transform ' + (isOpen(k) ? 'rotate-180' : '')} />
             </button>
-            {isOpen(k) && ms.map((m) => <MatchCard key={m.id} m={m} />)}
+            {isOpen(k) && <div className="space-y-3 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0 xl:grid-cols-3">{ms.map((m) => <MatchCard key={m.id} m={m} />)}</div>}
           </div>
         )
       })}
@@ -126,7 +126,7 @@ function Hoy() {
       {list === null && !err && <Skeleton />}
       {list && ms.length === 0 && <p className="text-muted">Hoy todavía no terminó ningún partido.</p>}
       {ms.length > 0 && <p className="text-xs font-bold uppercase tracking-widest text-muted">Hoy · {ms.length} {ms.length === 1 ? 'partido' : 'partidos'}</p>}
-      {ms.map((m) => <MatchCard key={m.id} m={m} />)}
+      <div className="space-y-3 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0 xl:grid-cols-3">{ms.map((m) => <MatchCard key={m.id} m={m} />)}</div>
     </div>
   )
 }

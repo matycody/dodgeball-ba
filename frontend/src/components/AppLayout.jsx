@@ -25,6 +25,9 @@ const NO_MOTION = /^\/(control\/|cronometro|admin\/partidos\/[^/]+)/
 // Pantallas que ya traen su propio "volver" con el nombre de la lista a la que vuelven
 const OWN_BACK = /^\/(liga|control|admin\/(torneos|equipos|partidos))\/[^/]+$/
 
+// Pantallas ya adaptadas a PC: usan todo el ancho (1280 px); el resto queda centrado en 896 px hasta que se adapten
+const WIDE_PC = /^\/$/
+
 // Botón "Volver" para todas las pantallas internas (iOS no tiene botón de atrás)
 function BackBar() {
   const { pathname } = useLocation()
@@ -104,7 +107,7 @@ export default function AppLayout() {
 
       <main className="flex-1 px-4 pb-28 pt-2 lg:px-6 lg:pb-12 lg:pt-5">
         <BackBar />
-        <div key={motion ? pathname : undefined} className={motion ? (navType === 'POP' ? 'm-page-back' : 'm-page') : undefined}>
+        <div key={motion ? pathname : undefined} className={(motion ? (navType === 'POP' ? 'm-page-back' : 'm-page') : '') + (WIDE_PC.test(pathname) ? '' : ' lg:mx-auto lg:max-w-4xl')}>
           <Outlet />
         </div>
       </main>

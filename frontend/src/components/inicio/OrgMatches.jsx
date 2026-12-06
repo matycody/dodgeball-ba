@@ -150,7 +150,7 @@ export default function OrgMatches({ byId, filter }) {
         {!sched && live.length > 0 && (
           <div className="space-y-3">
             <h2 className="text-xs font-bold uppercase tracking-widest text-live">En vivo ahora · {live.length}</h2>
-            {live.map((m) => <MatchCard key={m.id} m={m} featured />)}
+            <div className="space-y-3 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0 xl:grid-cols-3">{live.map((m) => <MatchCard key={m.id} m={m} featured />)}</div>
           </div>
         )}
         <div className="space-y-2">
@@ -258,18 +258,18 @@ export default function OrgMatches({ byId, filter }) {
           sections.map((g) => (
             <div key={g.k} className="space-y-3">
               <h2 className="text-xs font-bold uppercase tracking-widest text-muted">{g.k} · {g.list.length} {g.list.length === 1 ? 'partido' : 'partidos'}</h2>
-              {g.list.map((m) => <MatchCard key={m.id} m={m} />)}
+              <div className="space-y-3 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0 xl:grid-cols-3">{g.list.map((m) => <MatchCard key={m.id} m={m} />)}</div>
             </div>
           ))
         ) : groups ? (
           groups.map((g) => (
             <div key={g.k} className="space-y-3">
               <h2 className="text-xs font-bold uppercase tracking-widest text-muted">{courtLabel(g.k === 'none' ? 0 : g.k)} · {g.list.length} {g.list.length === 1 ? 'partido' : 'partidos'}</h2>
-              {g.list.map((m) => <MatchCard key={m.id} m={m} />)}
+              <div className="space-y-3 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0 xl:grid-cols-3">{g.list.map((m) => <MatchCard key={m.id} m={m} />)}</div>
             </div>
           ))
         ) : (
-          <div className="space-y-3">{(sched ? shown : listed).map((m) => <MatchCard key={m.id} m={m} />)}</div>
+          <div className="space-y-3 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0 xl:grid-cols-3">{(sched ? shown : listed).map((m) => <MatchCard key={m.id} m={m} />)}</div>
         )}
       </div>
     )
@@ -297,14 +297,14 @@ export default function OrgMatches({ byId, filter }) {
       </div>
 
       {court === 'live' ? (
-        live.length ? <div className="space-y-4">{live.map((m) => <MatchCard key={m.id} m={m} featured />)}</div> : <p className="text-muted">No hay partidos en vivo.</p>
+        live.length ? <div className="space-y-4 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0 xl:grid-cols-3">{live.map((m) => <MatchCard key={m.id} m={m} featured />)}</div> : <p className="text-muted">No hay partidos en vivo.</p>
       ) : (
         <div className="space-y-4">
           {liveHere.length ? liveHere.map((m) => <MatchCard key={m.id} m={m} featured />) : <p className="text-muted">No hay un partido en vivo en la cancha {court}.</p>}
           {nextHere.length > 0 && (
             <>
               <h2 className="text-xs font-bold uppercase tracking-widest text-muted">Próximos en la cancha {court}</h2>
-              <div className="space-y-3">{nextHere.map((m) => <MatchCard key={m.id} m={m} />)}</div>
+              <div className="space-y-3 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0 xl:grid-cols-3">{nextHere.map((m) => <MatchCard key={m.id} m={m} />)}</div>
             </>
           )}
         </div>

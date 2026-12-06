@@ -306,7 +306,7 @@ export default function HomeInicio({ byId, loading, error, children }) {
       {((cal === null && calTry < 3) || !favReady) && <Skeleton />}
 
       {v.sel === 'live' ? (
-        v.live.length ? <div className="space-y-4">{v.liveSorted.map((m) => <LiveWithNext key={m.id} m={m} next={v.nextOnCourt[m.id]} featured />)}</div> : <p className="text-muted">No hay partidos en vivo.</p>
+        v.live.length ? <div className="space-y-4 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0 xl:grid-cols-3">{v.liveSorted.map((m) => <LiveWithNext key={m.id} m={m} next={v.nextOnCourt[m.id]} featured />)}</div> : <p className="text-muted">No hay partidos en vivo.</p>
       ) : (
         <>
           {showFavPrompt && (
