@@ -11,12 +11,16 @@ const linkCls = (on) =>
 
 const isOn = (items, pathname) => items.some((it) => matchPath({ path: it.to, end: navEnd(it.to) }, pathname))
 
-// Desplegable: se abre al tocar, se cierra al tocar afuera, con Escape o al cambiar de pantalla
+// Desplegable: se abre al pasar el mouse (o al tocar), se cierra al sacar el mouse, tocar afuera, con Escape o al cambiar de pantalla
 function Dropdown({ label, title, items }) {
   const [open, setOpen] = useState(false)
   const ref = useRef(null)
+  const timer = useRef(null)
   const { pathname } = useLocation()
   useEffect(() => { setOpen(false) }, [pathname])
+  useEffect(() => () => clearTimeout(timer.current), [])
+  const enter = () => { clearTimeout(timer.current); setOpen(true) }
+  const leave = () => { clearTimeout(timer.current); timer.current = setTimeout(() => setOpen(false), 150) }
   useEffect(() => {
     if (!open) return undefined
     const away = (e) => { if (!ref.current?.contains(e.target)) setOpen(false) }
@@ -26,13 +30,14 @@ function Dropdown({ label, title, items }) {
     return () => { document.removeEventListener('mousedown', away); document.removeEventListener('keydown', esc) }
   }, [open])
   return (
-    <div ref={ref} className="relative">
-      <button type="button" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((o) => !o)} className={linkCls(isOn(items, pathname) || open)}>
+    <div ref={ref} className="relative" onMouseEnter={enter} onMouseLeave={leave}>
+      <button type="button" aria-haspopup="menu" aria-expanded={open} onClick={enter} className={linkCls(isOn(items, pathname) || open)}>
         {label}
         <ChevronDown size={14} className={open ? 'rotate-180' : ''} />
       </button>
       {open && (
-        <div role="menu" className="absolute left-0 top-full z-40 mt-1 w-[min(34rem,90vw)] rounded-2xl border border-line bg-surface p-4 shadow-2xl">
+        <div className="absolute left-0 top-full z-40 pt-1">
+        <div role="menu" className="w-[min(34rem,90vw)] rounded-2xl border border-line bg-surface p-4 shadow-2xl">
           <p className="px-3 pb-2 text-[11px] font-bold uppercase tracking-widest text-accent">{title}</p>
           <div className="grid grid-cols-2 gap-0.5">
             {items.map(({ to, label: l, Icon }) => (
@@ -48,6 +53,7 @@ function Dropdown({ label, title, items }) {
               </NavLink>
             ))}
           </div>
+        </div>
         </div>
       )}
     </div>
