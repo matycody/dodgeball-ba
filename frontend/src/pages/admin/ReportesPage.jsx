@@ -105,14 +105,14 @@ export default function ReportesPage() {
           <button key={k} type="button" onClick={() => setStatus(k)} className={chip(status === k)}>{l}{data ? ' (' + data.counts[k] + ')' : ''}</button>
         ))}
       </div>
-      <select className={inputCls} value={kind} onChange={(e) => setKind(e.target.value)}>
+      <select className={inputCls + ' lg:max-w-xs'} value={kind} onChange={(e) => setKind(e.target.value)}>
         <option value="">Todos los tipos</option>
         {Object.entries(KIND).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
       </select>
 
       {!data && !err && <p className="text-muted">Cargando…</p>}
       {data?.items.length === 0 && <p className="text-muted">No hay reportes con este filtro.</p>}
-      <div className="m-cascade space-y-3">
+      <div className="m-cascade space-y-3 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4 lg:space-y-0">
         {(data?.items ?? []).map((r) => <Report key={r.id} r={r} onChange={load} onError={setErr} />)}
       </div>
     </div>

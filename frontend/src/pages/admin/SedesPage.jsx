@@ -105,6 +105,7 @@ export default function SedesPage() {
       {err && <Alert onClose={() => setErr('')}>{err}</Alert>}
       {ok && <Alert tone="ok" onClose={() => setOk('')}>{ok}</Alert>}
 
+      <div className={'space-y-4' + (form ? ' lg:grid lg:grid-cols-[26rem_minmax(0,1fr)] lg:items-start lg:gap-6 lg:space-y-0' : '')}>
       {form && (
         <form onSubmit={save} className="space-y-3 rounded-3xl border border-line bg-surface p-5">
           <div className="flex items-center justify-between">
@@ -164,9 +165,10 @@ export default function SedesPage() {
         </form>
       )}
 
+      <div className="space-y-4">
       {list === null && <div className="text-muted">Cargando…</div>}
       {list?.length === 0 && !form && <div className="rounded-2xl border border-line bg-surface p-6 text-center text-muted">Todavía no hay sedes. Cargá la primera con “Nueva sede”.</div>}
-      <div className="m-cascade space-y-2">
+      <div className="m-cascade space-y-2 lg:grid lg:grid-cols-2 lg:gap-3 lg:space-y-0">
         {(list ?? []).map((v) => {
           const links = mapLinks(v)
           return (
@@ -193,6 +195,8 @@ export default function SedesPage() {
             </div>
           )
         })}
+      </div>
+      </div>
       </div>
     </div>
   )
