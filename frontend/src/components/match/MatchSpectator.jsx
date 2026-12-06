@@ -26,7 +26,7 @@ function ClockCard({ label, time, paused, finished }) {
   return (
     <div className="rounded-3xl border border-line bg-surface p-4">
       <p className="text-xs font-bold uppercase tracking-widest text-muted">{label}</p>
-      <p className="my-3 text-center font-mono text-[clamp(1.75rem,9vw,3rem)] font-extrabold tabular-nums text-live">{showTime(time)}</p>
+      <p className="my-3 text-center font-mono text-[clamp(1.75rem,9vw,3rem)] font-extrabold tabular-nums text-live lg:my-4 lg:text-6xl">{showTime(time)}</p>
       <p className={'rounded-full py-2 text-center text-xs font-bold uppercase ' + (finished ? 'bg-surface-2 text-muted' : paused ? 'bg-danger/15 text-danger' : 'bg-live/15 text-live')}>
         {finished ? 'Finalizado' : paused ? 'Pausado' : 'En marcha'}
       </p>
@@ -67,11 +67,11 @@ function Team({ t, slot, form, rank, branch }) {
   const body = (
     <>
       {slot ? (
-        <span className="grid h-16 w-16 place-items-center rounded-full bg-surface-2 text-xl font-extrabold text-muted">{slot.big}</span>
+        <span className="grid h-16 w-16 place-items-center rounded-full bg-surface-2 text-xl font-extrabold text-muted lg:h-24 lg:w-24 lg:text-3xl">{slot.big}</span>
       ) : (
-        <TeamBadge team={t} size="lg" branch={branch} />
+        <TeamBadge team={t} size="hero" branch={branch} />
       )}
-      <span className="w-full break-words text-sm font-bold leading-tight">{slot ? slot.current?.name ?? 'A definir' : t?.name ?? 'Por definir'}</span>
+      <span className="w-full break-words text-sm font-bold leading-tight lg:text-xl">{slot ? slot.current?.name ?? 'A definir' : t?.name ?? 'Por definir'}</span>
       {t && rank && <span className="text-[11px] font-bold leading-none text-muted">{rank}.º</span>}
       {t && form?.length > 0 && <Forma form={form} size="sm" />}
     </>
@@ -102,8 +102,8 @@ function Header({ m, tick, over, pip }) {
   const halves = over ? halfScores(m) : null
   const when = m.scheduledAt ? [dayTab(dayOf(m.scheduledAt)), hourOf(m.scheduledAt, m.timeSet)].filter(Boolean).join(' · ') : 'Sin fecha'
   const score = (
-    <span className={'font-mono text-4xl font-extrabold tabular-nums ' + (live ? 'text-live' : '')}>
-      <ScoreNum value={m.score?.teamA ?? 0} /> <span className="text-lg text-muted">-</span> <ScoreNum value={m.score?.teamB ?? 0} />
+    <span className={'font-mono text-4xl font-extrabold tabular-nums lg:text-7xl ' + (live ? 'text-live' : '')}>
+      <ScoreNum value={m.score?.teamA ?? 0} /> <span className="text-lg text-muted lg:text-3xl">-</span> <ScoreNum value={m.score?.teamB ?? 0} />
     </span>
   )
   let center
@@ -128,7 +128,7 @@ function Header({ m, tick, over, pip }) {
     )
   }
   return (
-    <section className="relative rounded-3xl border border-line bg-surface p-4">
+    <section className="relative rounded-3xl border border-line bg-surface p-4 lg:p-6">
       {pip?.canPin && (
         <button type="button" onClick={pip.toggle} aria-label={pip.active ? 'Quitar reloj flotante' : 'Fijar reloj flotante'} aria-pressed={pip.active}
           className={'absolute right-1 top-1 grid h-11 w-11 place-items-center rounded-full ' + (pip.active ? 'text-live' : 'text-muted')}>
@@ -145,9 +145,9 @@ function Header({ m, tick, over, pip }) {
           {m.phase.kind === 'LEAGUE' && m.phase.zone ? m.phase.zone + ' · ' : ''}{m.phase.label}
         </p>
       )}
-      <div className="grid grid-cols-[1fr_auto_1fr] items-start gap-2">
+      <div className="grid grid-cols-[1fr_auto_1fr] items-start gap-2 lg:mx-auto lg:max-w-4xl lg:gap-8">
         <Team t={m.teamA} slot={m.phase?.slotA} form={m.form?.A} rank={m.form?.rankA} branch={m.branch} />
-        <div className="flex min-w-[96px] flex-col items-center gap-0.5 self-center text-center">{center}</div>
+        <div className="flex min-w-[96px] flex-col items-center gap-0.5 self-center text-center lg:min-w-[240px] lg:gap-1">{center}</div>
         <Team t={m.teamB} slot={m.phase?.slotB} form={m.form?.B} rank={m.form?.rankB} branch={m.branch} />
       </div>
       {over && halves && (
@@ -304,30 +304,36 @@ export default function MatchSpectator({ m, tick, over, notice, onCloseNotice, s
           {notice} <X size={16} className="shrink-0" />
         </button>
       )}
-      <div className="-mx-4 flex gap-2 overflow-x-auto px-4" role="tablist">
+      <div className="-mx-4 flex gap-2 overflow-x-auto px-4 lg:mx-0 lg:px-0" role="tablist">
         {tabs.map(([k, l]) => (
           <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={'shrink-0 rounded-full border px-4 py-2 text-sm font-bold ' + (tab === k ? 'border-accent bg-accent text-black' : 'border-line bg-surface')}>{l}</button>
         ))}
       </div>
 
       {tab === 'resumen' && (
-        <div className="space-y-5 lg:grid lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-start lg:gap-5 lg:space-y-0">
-          <div className="space-y-5">
+        <div className="space-y-5 lg:grid lg:grid-cols-2 lg:items-start lg:gap-5 lg:space-y-0">
+          <div className="space-y-5 lg:contents lg:space-y-0">
           {(m.status === 'LIVE' || tick) && !over && (
-            <>
+            <div className="space-y-5">
               <div className="grid grid-cols-2 gap-3">
                 <ClockCard label="Partido" time={tick?.matchTime} paused={tick?.isMatchPaused ?? true} />
                 <ClockCard label="Set" time={tick?.setTime} paused={tick?.isSetPaused ?? true} />
               </div>
               <TimeoutBanner tick={tick} nameA={m.teamA?.name ?? 'Equipo A'} nameB={m.teamB?.name ?? 'Equipo B'} />
-            </>
+            </div>
           )}
-          <PredictBox matchId={m.id} teamA={m.teamA} teamB={m.teamB} />
+          <div>
+            <PredictBox matchId={m.id} teamA={m.teamA} teamB={m.teamB} />
           </div>
-          <div className="space-y-5">
-          <ScoreTimeline m={m} sanctions={sanctions ?? []} timeouts={timeouts} />
+          </div>
+          <div className="space-y-5 lg:contents lg:space-y-0">
+          <div>
+            <ScoreTimeline m={m} sanctions={sanctions ?? []} timeouts={timeouts} />
+          </div>
           {/* antes del partido el resumen queda corto: se muestra la información completa (fecha, modalidad, reglas, árbitros y mesa, cancha) */}
-          <Details m={m} staffOnly={m.status !== 'READY' && m.status !== 'SCHEDULED'} />
+          <div>
+            <Details m={m} staffOnly={m.status !== 'READY' && m.status !== 'SCHEDULED'} />
+          </div>
           </div>
         </div>
       )}

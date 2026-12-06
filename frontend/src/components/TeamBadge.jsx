@@ -6,6 +6,7 @@ const SIZES = {
   md: 'h-10 w-10 text-sm',
   lg: 'h-16 w-16 text-xl',
   xl: 'h-20 w-20 text-2xl',
+  hero: 'h-16 w-16 text-xl lg:h-24 lg:w-24 lg:text-3xl', // cabecera del partido: más grande en PC
 }
 
 export default function TeamBadge({ team, size = 'md', branch = null }) {
