@@ -14,6 +14,7 @@ import MenuPrefsCard from '../components/MenuPrefsCard'
 import CuentaCard from '../components/CuentaCard'
 import SuspensionNotice from '../components/SuspensionNotice'
 import AvatarPicker from '../components/AvatarPicker'
+import { AccountCard } from '../components/AccountMenu'
 
 function Card({ title, children }) {
   return (
@@ -134,6 +135,8 @@ export default function PerfilPage() {
           )}
         </div>
       </div>
+
+      <AccountCard />
 
       <CuentaCard run={run} busy={busy} setErr={setErr} />
 

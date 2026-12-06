@@ -1,12 +1,12 @@
 import { Link, Outlet, useLocation, useNavigate, useNavigationType } from 'react-router-dom'
 import { useEffect, useState } from 'react'
-import { Menu, Search, ChevronLeft, LogIn } from 'lucide-react'
+import { Menu, Search, ChevronLeft } from 'lucide-react'
 import Drawer from './Drawer'
 import BottomNav from './BottomNav'
 import TopNav from './TopNav'
+import { AccountMenu } from './AccountMenu'
 import { useAuthStore } from '../stores/authStore'
 import { useThemeStore } from '../stores/themeStore'
-import UserAvatar from './UserAvatar'
 import NotifBell from './NotifBell'
 import { useMenuPrefs } from '../stores/menuPrefsStore'
 import ServerClock from './ServerClock'
@@ -82,7 +82,7 @@ export default function AppLayout() {
           aria-label="Abrir menú"
           data-tour="menu"
           onClick={() => setOpen(true)}
-          className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-line bg-surface sm:h-11 sm:w-11"
+          className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-line bg-surface sm:h-11 sm:w-11 lg:hidden"
         >
           <Menu size={20} />
         </button>
@@ -94,13 +94,7 @@ export default function AppLayout() {
           <Search size={20} />
         </Link>
         <NotifBell />
-        {user ? (
-          <Link to="/perfil" data-tour="account" className="shrink-0"><UserAvatar /></Link>
-        ) : (
-          <Link to="/login" aria-label="Ingresar" data-tour="account" className="flex shrink-0 items-center gap-1.5 rounded-xl bg-accent px-3 py-2 text-sm font-bold text-black">
-            <LogIn size={16} className="min-[400px]:hidden" /><span className="max-[399px]:hidden">Ingresar</span>
-          </Link>
-        )}
+        <AccountMenu />
         </div>
         <TopNav />
       </header>

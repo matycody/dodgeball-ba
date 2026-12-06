@@ -136,7 +136,7 @@ export default function Drawer({ open, onClose, onOpen }) {
   }, [pathname, open, menu, order, newReports]) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <div className={'fixed inset-0 z-40 ' + (open ? '' : 'pointer-events-none')}>
+    <div className={'fixed inset-0 z-40 lg:hidden ' + (open ? '' : 'pointer-events-none')}>
       <div
         ref={veil}
         onClick={onClose}
