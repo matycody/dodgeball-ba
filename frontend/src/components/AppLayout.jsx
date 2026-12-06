@@ -35,7 +35,7 @@ function BackBar() {
   if (pathname === '/' || OWN_BACK.test(pathname)) return null // solo el Inicio no lleva "Volver"
   const back = () => (window.history.state && window.history.state.idx > 0 ? navigate(-1) : navigate('/'))
   return (
-    <button type="button" onClick={back} className="mb-2 inline-flex items-center gap-1 rounded-full border border-line bg-surface py-1.5 pl-2 pr-3.5 text-sm font-bold text-muted active:bg-surface-2">
+    <button type="button" onClick={back} className="mb-2 inline-flex items-center gap-1 rounded-full lg:hidden border border-line bg-surface py-1.5 pl-2 pr-3.5 text-sm font-bold text-muted active:bg-surface-2">
       <ChevronLeft size={18} /> Volver
     </button>
   )

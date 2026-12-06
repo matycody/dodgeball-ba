@@ -11,5 +11,5 @@ export default function BackLink({ to, className = '', children }) {
       navigate(-1)
     }
   }
-  return <Link to={to} onClick={onClick} className={className}>{children}</Link>
+  return <Link to={to} onClick={onClick} className={className + ' lg:hidden'}>{children}</Link>
 }

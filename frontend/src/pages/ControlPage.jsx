@@ -336,7 +336,7 @@ export default function ControlPage() {
           </p>
         </div>
       )}
-      <button onClick={() => askLeave({ back: true })} className="inline-flex items-center gap-1 text-sm font-semibold text-muted">
+      <button onClick={() => askLeave({ back: true })} className="inline-flex items-center gap-1 text-sm font-semibold text-muted lg:hidden">
         <ChevronLeft size={16} /> Volver
       </button>
 

@@ -118,7 +118,7 @@ export function NoticiaDetalle() {
   if (edit) return <Editor initial={n} teams={teams} onCancel={() => setEdit(false)} onSaved={(row) => { setN(row); setEdit(false) }} />
   return (
     <article className="m-stagger space-y-4">
-      <Link to="/noticias" className="inline-flex items-center gap-1 text-sm font-bold text-accent"><ChevronLeft size={16} /> Noticias</Link>
+      <Link to="/noticias" className="inline-flex items-center gap-1 text-sm font-bold text-accent lg:hidden"><ChevronLeft size={16} /> Noticias</Link>
       {n.imageUrl && <img src={n.imageUrl} alt="" className="max-h-72 w-full rounded-2xl object-cover" />}
       <h1 className="text-2xl font-extrabold leading-tight">{n.title}</h1>
       <p className="flex flex-wrap items-center gap-x-2 text-[11px] font-bold uppercase tracking-wide text-muted">
