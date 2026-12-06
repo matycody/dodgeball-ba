@@ -319,9 +319,9 @@ export default function DashboardPage() {
         </div>
       )}
 
-      <div className="space-y-6">
+      <div className="space-y-6 lg:grid lg:grid-cols-2 lg:items-start lg:gap-5 lg:space-y-0 xl:grid-cols-3">
         {sel === 'live' && liveCourts.length === 0 && courts.length > 0 && (
-          <div className="rounded-2xl border border-line bg-surface p-6 text-center text-muted">No hay partidos en vivo. Elegí una cancha para ver los que siguen.</div>
+          <div className="rounded-2xl border border-line bg-surface p-6 text-center text-muted lg:col-span-full">No hay partidos en vivo. Elegí una cancha para ver los que siguen.</div>
         )}
         {sel === 'live'
           ? liveCourts.map((c) => <LiveCourt key={c.court} c={c} ticks={ticks} run={run} busy={busy} />)
