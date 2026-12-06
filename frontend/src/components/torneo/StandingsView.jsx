@@ -108,8 +108,8 @@ export default function StandingsView({ tournamentId, finished, branch = null })
                           <span className="truncate font-semibold">{r.team.name}</span>
                         </Link>
                         {r.live && (
-                          <Link to={'/partido/' + r.live.matchId} title={'En vivo contra ' + r.live.vs.name} className="flex shrink-0 items-center gap-1.5 rounded-full bg-danger/15 px-2 py-0.5 text-[11px] font-extrabold tabular-nums text-danger">
-                            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-danger" />
+                          <Link to={'/partido/' + r.live.matchId} title={'En vivo contra ' + r.live.vs.name} className={'flex shrink-0 items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-extrabold tabular-nums ' + (r.live.scoreFor > r.live.scoreAgainst ? 'bg-live/15 text-live' : r.live.scoreFor < r.live.scoreAgainst ? 'bg-danger/15 text-danger' : 'bg-surface-2 text-muted')}>
+                            <span className={'h-1.5 w-1.5 animate-pulse rounded-full ' + (r.live.scoreFor > r.live.scoreAgainst ? 'bg-live' : r.live.scoreFor < r.live.scoreAgainst ? 'bg-danger' : 'bg-muted')} />
                             {r.live.scoreFor}-{r.live.scoreAgainst}
                           </Link>
                         )}
