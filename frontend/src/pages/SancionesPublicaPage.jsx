@@ -18,7 +18,7 @@ export default function SancionesPublicaPage() {
   useEffect(() => { api('GET', '/sanciones-publicas').then(setD).catch((e) => setErr(e.message)) }, [])
 
   return (
-    <div className="mx-auto max-w-2xl space-y-4">
+    <div className="mx-auto max-w-2xl space-y-4 lg:max-w-none">
       <BackLink to="/" className="flex items-center gap-1 text-sm text-muted"><ArrowLeft size={16} /> Volver</BackLink>
       <h1 className="flex items-center gap-2 text-xl font-extrabold"><Gavel size={20} /> Sanciones</h1>
       <div className="m-cascade flex gap-2">

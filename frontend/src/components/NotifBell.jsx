@@ -49,7 +49,7 @@ export default function NotifBell() {
   const host = document.querySelector('[data-role]') ?? document.body
   const panel = open && createPortal(
     <div className="fixed inset-0 z-[80]" onClick={() => setOpen(false)}>
-      <div className="relative mx-auto h-full max-w-2xl"> {/* mismo ancho que la app: el panel queda dentro del cuadro */}
+      <div className="relative mx-auto h-full max-w-2xl lg:max-w-[1280px] 2xl:max-w-[1536px]"> {/* mismo ancho que la app: el panel queda dentro del cuadro */}
       <div
         role="dialog"
         aria-label="Notificaciones"
