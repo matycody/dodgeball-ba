@@ -57,7 +57,7 @@ export default function BottomNav({ swipe = true }) {
   }
 
   return (
-    <nav data-tour="bottomnav" className="fixed inset-x-0 bottom-0 z-30 border-t border-line menu-glass" onTouchStart={onStart} onTouchMove={onMove} onTouchEnd={onEnd} onTouchCancel={onEnd}>
+    <nav data-tour="bottomnav" className="fixed inset-x-0 bottom-0 z-30 border-t border-line menu-glass lg:hidden" onTouchStart={onStart} onTouchMove={onMove} onTouchEnd={onEnd} onTouchCancel={onEnd}>
       <div ref={box} className="relative mx-auto grid max-w-2xl pb-[env(safe-area-inset-bottom)]" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))`, touchAction: swipe ? 'pan-y' : undefined }}>
         {/* Pastilla del ítem activo: del ancho de la celda, así rodea el texto; sigue al dedo mientras se desliza */}
         <span

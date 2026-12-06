@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { Menu, Search, ChevronLeft, LogIn } from 'lucide-react'
 import Drawer from './Drawer'
 import BottomNav from './BottomNav'
+import TopNav from './TopNav'
 import { useAuthStore } from '../stores/authStore'
 import { useThemeStore } from '../stores/themeStore'
 import UserAvatar from './UserAvatar'
@@ -69,10 +70,11 @@ export default function AppLayout() {
   }, [look])
 
   return (
-    <div className={'mx-auto flex min-h-screen max-w-2xl flex-col' + (motion ? ' motion-ok' : '')}>
+    <div className={'mx-auto flex min-h-screen max-w-2xl flex-col lg:max-w-[1280px]' + (motion ? ' motion-ok' : '')}>
       {(!user || fondo === 'cancha') && <AuthBackground still={!motion} />}
       {motion && !!user && fondo !== 'cancha' && <EscudoBackground />} {/* Fondos animados: sin sesión o con Cancha, la cancha vacía (quieta, sin animación, en las pantallas de operación); con Escudo DBA, el escudo armado de a poco (no en pantallas de operación) */}
-      <header className="sticky top-0 z-30 flex items-center gap-2 menu-glass px-3 pb-3 sm:gap-3 sm:px-4 pt-[calc(0.75rem+env(safe-area-inset-top))]">
+      <header className="sticky top-0 z-30 menu-glass px-3 pb-3 sm:px-4 pt-[calc(0.75rem+env(safe-area-inset-top))] lg:px-6 lg:pb-0">
+        <div className="flex items-center gap-2 sm:gap-3 lg:pb-3">
         <button
           aria-label="Abrir menú"
           data-tour="menu"
@@ -96,9 +98,11 @@ export default function AppLayout() {
             <LogIn size={16} className="min-[400px]:hidden" /><span className="max-[399px]:hidden">Ingresar</span>
           </Link>
         )}
+        </div>
+        <TopNav />
       </header>
 
-      <main className="flex-1 px-4 pb-28 pt-2">
+      <main className="flex-1 px-4 pb-28 pt-2 lg:px-6 lg:pb-12 lg:pt-5">
         <BackBar />
         <div key={motion ? pathname : undefined} className={motion ? (navType === 'POP' ? 'm-page-back' : 'm-page') : undefined}>
           <Outlet />
