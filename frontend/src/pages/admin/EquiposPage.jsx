@@ -70,7 +70,8 @@ export default function EquiposPage() {
       {err && <Alert onClose={() => setErr('')}>{err}</Alert>}
       {ok && <Alert tone="ok" onClose={() => setOk('')}>{ok}</Alert>}
 
-      <form onSubmit={create} className="space-y-3 rounded-3xl border border-line bg-surface p-5">
+      <div className="space-y-4 lg:grid lg:grid-cols-[22rem_minmax(0,1fr)] lg:items-start lg:gap-6 lg:space-y-0">
+      <form onSubmit={create} className="space-y-3 rounded-3xl border border-line bg-surface p-5 lg:sticky lg:top-32">
         <p className="text-sm font-bold">Nuevo equipo</p>
         <input className={inputCls} placeholder="Nombre" required value={name} onChange={(e) => setName(e.target.value)} />
         <LogoPicker name={name} src={logo?.url} onPick={pickLogo} onClear={clearLogo} onError={setErr} disabled={busy} label="Escudo (opcional)" />
@@ -102,9 +103,10 @@ export default function EquiposPage() {
         <Btn type="submit" tone="accent" disabled={busy} className="w-full">Crear equipo</Btn>
       </form>
 
+      <div className="space-y-4">
       {list === null && <Skeleton />}
       {list?.length === 0 && <p className="text-muted">Todavía no hay equipos.</p>}
-      <div className="m-cascade space-y-2">
+      <div className="m-cascade space-y-2 xl:grid xl:grid-cols-2 xl:gap-3 xl:space-y-0">
         {(list ?? []).map((t) => (
           <div key={t.id} className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-3">
             <TeamBadge team={t} />
@@ -119,6 +121,8 @@ export default function EquiposPage() {
             <button aria-label="Eliminar" onClick={() => remove(t)}><Trash2 size={18} className="text-danger" /></button>
           </div>
         ))}
+      </div>
+      </div>
       </div>
     </div>
   )

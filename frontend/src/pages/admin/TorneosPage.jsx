@@ -45,24 +45,26 @@ export default function TorneosPage() {
       <h1 className="text-xs font-bold uppercase tracking-widest text-muted">Torneos</h1>
       {err && <Alert onClose={() => setErr('')}>{err}</Alert>}
 
-      <div className="flex gap-2">
+      <div className="space-y-4 lg:flex lg:items-end lg:gap-4 lg:space-y-0">
+      <div className="flex gap-2 lg:w-80">
         {[['active', 'Torneos'], ['deleted', 'Eliminados']].map(([k, label]) => (
           <button key={k} onClick={() => setView(k)} className={'flex-1 rounded-full border px-4 py-2 text-sm font-bold ' + (view === k ? 'border-accent bg-accent text-black' : 'border-line bg-surface')}>{label}</button>
         ))}
       </div>
 
-      <Link to="/admin/torneos/nuevo" className={(view === 'deleted' ? 'hidden ' : '') + 'flex items-center justify-center gap-2 rounded-2xl bg-accent px-4 py-3.5 text-base font-extrabold text-black'}>
+      <Link to="/admin/torneos/nuevo" className={(view === 'deleted' ? 'hidden ' : '') + 'flex items-center justify-center gap-2 rounded-2xl bg-accent px-4 py-3.5 text-base font-extrabold text-black lg:order-3 lg:ml-auto lg:px-6'}>
         <Plus size={20} /> Crear torneo
       </Link>
 
-      <label className="block text-xs text-muted">Filtrar por año
+      <label className="block text-xs text-muted lg:order-2 lg:w-44">Filtrar por año
         <input type="number" className={inputCls} placeholder="Todos" value={yearFilter} onChange={(e) => setYearFilter(e.target.value)} />
       </label>
 
+      </div>
       {list === null && <Skeleton />}
       {list?.length === 0 && <p className="text-muted">{view === 'deleted' ? 'No hay torneos eliminados.' : 'No hay torneos.'}</p>}
       {view === 'deleted' && list?.length > 0 && <p className="text-xs">Los torneos eliminados no los ve nadie. Restauralos para que vuelvan, o borralos definitivamente.</p>}
-      <div className="m-cascade space-y-2">
+      <div className="m-cascade space-y-2 lg:grid lg:grid-cols-2 lg:gap-3 lg:space-y-0">
         {view === 'deleted' && (list ?? []).map((t) => (
           <div key={t.id} className="space-y-3 rounded-2xl border border-line bg-surface p-4">
             <div className="min-w-0">
