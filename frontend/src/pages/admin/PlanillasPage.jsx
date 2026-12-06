@@ -102,8 +102,8 @@ export default function PlanillasPage() {
       {items && list.length === 0 && <p className="text-muted">{items.length ? 'Ninguna planilla coincide con el filtro.' : 'Todavía no se cargó ninguna planilla.'}</p>}
 
       {groups.map((g) => (
-        <section key={g.k || 'sin'} className="space-y-2">
-          <h2 className="pt-1 text-xs font-bold uppercase tracking-widest text-muted">{dayLabel(g.k)}</h2>
+        <section key={g.k || 'sin'} className="space-y-2 lg:grid lg:grid-cols-2 lg:gap-3 lg:space-y-0">
+          <h2 className="pt-1 lg:col-span-2 text-xs font-bold uppercase tracking-widest text-muted">{dayLabel(g.k)}</h2>
           {g.rows.map((i) => (
           <button key={i.match.id} onClick={() => setOpen(i.match.id)} className="flex w-full items-center gap-3 rounded-2xl border border-line bg-surface p-3 text-left">
               <img src={i.thumbUrl} alt="" loading="lazy" className="h-16 w-12 shrink-0 rounded-lg border border-line bg-surface-2 object-cover" />

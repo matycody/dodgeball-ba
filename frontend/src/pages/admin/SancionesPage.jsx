@@ -293,7 +293,7 @@ export default function SancionesPage() {
   const [v, setV] = useState(0)
   const bump = () => setV((x) => x + 1)
   return (
-    <div className="mx-auto max-w-2xl space-y-4 p-4">
+    <div className="mx-auto max-w-2xl space-y-4 p-4 lg:max-w-5xl">
       <h1 className="flex items-center gap-2 text-xl font-extrabold"><Gavel size={20} /> Departamento de sanciones</h1>
       <div className="flex gap-2">
         {[['players', 'Jugadores'], ['teams', 'Equipos']].map(([k, l]) => (

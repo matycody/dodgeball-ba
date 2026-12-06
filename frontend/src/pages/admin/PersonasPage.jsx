@@ -281,7 +281,7 @@ export default function PersonasPage() {
                 {allOpen ? 'Cerrar todos los equipos' : 'Abrir todos los equipos'}
               </button>
             )}
-            <div className="space-y-2">
+            <div className="space-y-2 lg:grid lg:grid-cols-2 lg:items-start lg:gap-3 lg:space-y-0">
               {groups.map((g) => (
                 <section key={g.id} className="overflow-hidden rounded-2xl border border-line bg-surface">
                   <button type="button" onClick={() => toggleTeam(g.id)} aria-expanded={isOpen(g.id)} className="flex min-h-12 w-full items-center gap-3 px-4 py-2 text-left">
