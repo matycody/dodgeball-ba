@@ -325,7 +325,8 @@ export default function ControlPage() {
   })
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 lg:grid lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-start lg:gap-5 lg:space-y-0">
+      <div className="space-y-4 lg:col-span-full">
       {leaveModal}
       {perms?.tableLockedBy && (
         <div className="rounded-2xl border border-warn/40 bg-warn/10 p-3 text-sm">
@@ -371,6 +372,9 @@ export default function ControlPage() {
         </button>
       ))}
 
+      </div>
+
+      <div className="space-y-4">
       <div className="hidden rounded-3xl border border-line bg-surface p-5 sm:block">
         <Versus
           branch={m?.branch}
@@ -487,6 +491,9 @@ export default function ControlPage() {
         </div>
       )}
 
+      </div>
+
+      <div className="space-y-4">
       {live && (
         <TimeoutCard tick={tick} can={can} half={half} send={send} nameA={a?.name ?? 'Equipo A'} nameB={b?.name ?? 'Equipo B'} />
       )}
@@ -500,6 +507,7 @@ export default function ControlPage() {
         sheet={perms && (perms.isAdmin || (perms.isTable && !perms.tableLockedBy)) && m.status !== 'CANCELLED'
           ? <MatchSheetPanel embedded match={m} teamA={a} teamB={b} onConfirmed={() => setSheetTick((x) => x + 1)} /> : null}
       />
+      </div>
     </div>
   )
 }

@@ -26,7 +26,7 @@ const NO_MOTION = /^\/(control\/|cronometro|admin\/partidos\/[^/]+)/
 const OWN_BACK = /^\/(liga|control|admin\/(torneos|equipos|partidos))\/[^/]+$/
 
 // Pantallas ya adaptadas a PC: usan todo el ancho (1280 px); el resto queda centrado en 896 px hasta que se adapten
-const WIDE_PC = /^\/(admin\/(equipos|torneos|sedes|reportes|ediciones|personas|planillas|sanciones|canchas))?$/
+const WIDE_PC = /^\/(admin\/(equipos|torneos|sedes|reportes|ediciones|personas|planillas|sanciones|canchas)|control\/[^/]+|partido\/[^/]+)?$/
 
 // Botón "Volver" para todas las pantallas internas (iOS no tiene botón de atrás)
 function BackBar() {

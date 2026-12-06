@@ -311,7 +311,8 @@ export default function MatchSpectator({ m, tick, over, notice, onCloseNotice, s
       </div>
 
       {tab === 'resumen' && (
-        <div className="space-y-5">
+        <div className="space-y-5 lg:grid lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-start lg:gap-5 lg:space-y-0">
+          <div className="space-y-5">
           {(m.status === 'LIVE' || tick) && !over && (
             <>
               <div className="grid grid-cols-2 gap-3">
@@ -322,9 +323,12 @@ export default function MatchSpectator({ m, tick, over, notice, onCloseNotice, s
             </>
           )}
           <PredictBox matchId={m.id} teamA={m.teamA} teamB={m.teamB} />
+          </div>
+          <div className="space-y-5">
           <ScoreTimeline m={m} sanctions={sanctions ?? []} timeouts={timeouts} />
           {/* antes del partido el resumen queda corto: se muestra la información completa (fecha, modalidad, reglas, árbitros y mesa, cancha) */}
           <Details m={m} staffOnly={m.status !== 'READY' && m.status !== 'SCHEDULED'} />
+          </div>
         </div>
       )}
       {tab === 'alineacion' && <MatchRoster teamA={m.teamA} teamB={m.teamB} branch={m.branch} matchId={m.id} sanctions={{ items: sanctions, tick }} />}
