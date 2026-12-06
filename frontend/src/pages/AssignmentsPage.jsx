@@ -103,7 +103,7 @@ function AssignmentList({ items, fn, history }) {
 
       {items.length > 0 && (
         <>
-          <div className="grid grid-cols-[1fr_auto] gap-2">
+          <div className="grid grid-cols-[1fr_auto] gap-2 lg:max-w-2xl">
             <input className={inputCls} placeholder="Buscar equipo, modalidad o rama" value={q} onChange={(e) => setQ(e.target.value)} />
             <input type="date" className={inputCls} value={date} onChange={(e) => setDate(e.target.value)} aria-label="Filtrar por día" />
           </div>
@@ -123,8 +123,8 @@ function AssignmentList({ items, fn, history }) {
             <section key={s.id} className="space-y-4">
               <h2 className="inline-flex max-w-full items-center gap-1 rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm font-extrabold">{s.name} <span className="font-normal text-muted">· {s.list.length} {s.list.length === 1 ? 'partido' : 'partidos'}</span></h2>
               {s.days.map((g) => (
-                <div key={g.day} className="space-y-3">
-                  <h3 className="inline-flex max-w-full items-center rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-bold uppercase tracking-widest text-muted">{dayTitle(g.day, history)} · {g.list.length}</h3>
+                <div key={g.day} className="space-y-3 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4 lg:space-y-0 xl:grid-cols-3">
+                  <h3 className="inline-flex max-w-full items-center justify-self-start rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-bold uppercase tracking-widest text-muted lg:col-span-full">{dayTitle(g.day, history)} · {g.list.length}</h3>
                   {g.list.map((m) => <Card key={m.id} m={m} />)}
                 </div>
               ))}
@@ -197,7 +197,7 @@ export default function AssignmentsPage({ history = false }) {
       {list === null && !error && <p className="text-muted">Cargando…</p>}
       {list && (
         <>
-          <div className="grid grid-cols-2 gap-1 rounded-2xl border border-line bg-surface p-1">
+          <div className="grid grid-cols-2 gap-1 rounded-2xl border border-line bg-surface p-1 lg:max-w-2xl">
             {tabs.map(([id, label, l]) => (
               <button key={id} onClick={() => pick(id)} className={'relative rounded-xl px-2 py-2.5 text-sm font-bold ' + (cur === id ? 'bg-accent text-black' : 'text-muted')}>
                 {label}

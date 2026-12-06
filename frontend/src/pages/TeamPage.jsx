@@ -126,9 +126,9 @@ export default function TeamPage() {
         ))}
       </div>
       {ptab === 'proximos' && (
-        <div key="proximos" className="m-cascade space-y-3">
-          {matches === null && <p className="text-muted">Cargando…</p>}
-          {matches && next.length === 0 && <p className="text-muted">No hay partidos programados.</p>}
+        <div key="proximos" className="m-cascade space-y-3 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4 lg:space-y-0">
+          {matches === null && <p className="text-muted lg:col-span-full">Cargando…</p>}
+          {matches && next.length === 0 && <p className="text-muted lg:col-span-full">No hay partidos programados.</p>}
           {live.map((m) => <MatchCard key={m.id} m={m} />)}
           {groups.map((g) => (
             <div key={g.id} className="overflow-hidden rounded-2xl border border-line bg-surface">
@@ -142,18 +142,18 @@ export default function TeamPage() {
             </div>
           ))}
           {upcoming.length > NEXT_MAX && (
-            <button onClick={() => setMore((x) => ({ ...x, next: !x.next }))} className="w-full rounded-2xl border border-line bg-surface py-2 text-sm font-bold">
+            <button onClick={() => setMore((x) => ({ ...x, next: !x.next }))} className="w-full rounded-2xl border border-line bg-surface py-2 text-sm font-bold lg:col-span-full">
               {more.next ? 'Ver menos' : 'Ver todos (' + upcoming.length + ')'}
             </button>
           )}
         </div>
       )}
       {ptab === 'resultados' && (
-        <div key="resultados" className="m-cascade space-y-3">
-          {matches && done.length === 0 && <p className="text-muted">Todavía no jugó partidos.</p>}
+        <div key="resultados" className="m-cascade space-y-3 lg:grid lg:grid-cols-2 lg:gap-3 lg:space-y-0">
+          {matches && done.length === 0 && <p className="text-muted lg:col-span-full">Todavía no jugó partidos.</p>}
           {(more.done ? done : done.slice(0, 5)).map((m) => <ResultRow key={m.id} m={m} teamIds={[id]} />)}
           {done.length > 5 && (
-            <button onClick={() => setMore((x) => ({ ...x, done: !x.done }))} className="w-full rounded-2xl border border-line bg-surface py-2 text-sm font-bold">
+            <button onClick={() => setMore((x) => ({ ...x, done: !x.done }))} className="w-full rounded-2xl border border-line bg-surface py-2 text-sm font-bold lg:col-span-full">
               {more.done ? 'Ver menos' : 'Ver todos (' + done.length + ')'}
             </button>
           )}
@@ -212,8 +212,8 @@ export default function TeamPage() {
       )}
 
       {tab === 'resumen' && (
-        <div className="m-stagger space-y-5">
-          <section className="space-y-2 rounded-3xl border border-line bg-surface p-4">
+        <div className="m-stagger space-y-5 lg:grid lg:grid-cols-2 lg:items-start lg:gap-5 lg:space-y-0">
+          <section className="space-y-2 rounded-3xl border border-line bg-surface p-4 lg:col-span-full">
             <p className="text-center text-xs font-bold uppercase tracking-widest text-accent">{scope}</p>
             <div className="m-cascade grid grid-cols-4 gap-2 text-center">
               {[['PJ', done.length], ['G', rec.G], ['E', rec.E], ['P', rec.P]].map(([k, v]) => (
@@ -225,7 +225,7 @@ export default function TeamPage() {
             </div>
           </section>
 
-          <section className="m-cascade space-y-2">
+          <section className="m-cascade space-y-2 lg:order-1">
             <h2 className="text-xs font-bold uppercase tracking-widest text-muted">Próximo partido</h2>
             {matches === null && <p className="text-muted">Cargando…</p>}
             {matches && next.length === 0 && <p className="text-muted">No hay partidos programados.</p>}
@@ -235,15 +235,15 @@ export default function TeamPage() {
           </section>
 
           {players.length > 0 && (
-            <section className="m-cascade space-y-2">
+            <section className="m-cascade space-y-2 lg:order-3 lg:col-span-full">
               <h2 className="text-xs font-bold uppercase tracking-widest text-muted">Jugadores</h2>
-              <div className="m-cascade -mx-4 flex gap-3 overflow-x-auto px-4 pb-1">
+              <div className="m-cascade -mx-4 flex gap-3 overflow-x-auto px-4 pb-1 lg:mx-0 lg:grid lg:grid-cols-5 lg:gap-y-6 lg:overflow-visible lg:px-0 xl:grid-cols-7">
                 {players.slice(0, 14).map((r) => {
                   const parts = String(r.nickname || r.name).trim().split(/\s+/)
                   const top = r.nickname || parts.length < 2 ? ' ' : parts.slice(0, -1).join(' ')
                   const bottom = r.nickname || parts.length < 2 ? (r.nickname || r.name) : parts[parts.length - 1]
                   return (
-                    <Link key={r.profileId} to={'/jugador/' + r.profileId} className="w-36 shrink-0 overflow-hidden rounded-2xl border border-line bg-surface">
+                    <Link key={r.profileId} to={'/jugador/' + r.profileId} className="w-36 shrink-0 overflow-hidden rounded-2xl border border-line bg-surface lg:w-auto">
                       <div className="h-16 px-3 pt-3">
                         <p className="truncate text-sm leading-tight text-muted">{top}</p>
                         <p className="truncate text-base font-extrabold leading-tight">{bottom}</p>
@@ -264,7 +264,7 @@ export default function TeamPage() {
           )}
 
           {done.length > 0 && (
-            <section className="m-cascade space-y-2">
+            <section className="m-cascade space-y-2 lg:order-2">
               <h2 className="text-xs font-bold uppercase tracking-widest text-muted">Últimos resultados</h2>
               {done.slice(0, 3).map((m) => <ResultRow key={m.id} m={m} teamIds={[id]} />)}
               {done.length > 3 && <button onClick={() => { setTab('partidos'); setPtab('resultados') }} className="w-full rounded-2xl border border-line bg-surface py-2 text-sm font-bold">Ver todos los resultados</button>}

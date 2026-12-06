@@ -41,11 +41,11 @@ function Teammates({ team, selfId }) {
   return (
     <section className="m-cascade space-y-2">
       <Title>También en {team.name}</Title>
-      <div className="m-cascade -mx-4 flex gap-3 overflow-x-auto px-4 pb-1">
+      <div className="m-cascade -mx-4 flex gap-3 overflow-x-auto px-4 pb-1 lg:mx-0 lg:grid lg:grid-cols-5 lg:gap-y-6 lg:overflow-visible lg:px-0 xl:grid-cols-7">
         {list.map((r) => {
           const nm = splitName(r)
           return (
-            <Link key={r.profileId} to={'/jugador/' + r.profileId} className="w-36 shrink-0 overflow-hidden rounded-2xl border border-line bg-surface">
+            <Link key={r.profileId} to={'/jugador/' + r.profileId} className="w-36 shrink-0 overflow-hidden rounded-2xl border border-line bg-surface lg:w-auto">
               <div className="h-16 px-3 pt-3">
                 <p className="truncate text-sm leading-tight text-muted">{nm.bottom ? nm.top : ' '}</p>
                 <p className="truncate text-base font-extrabold leading-tight">{nm.bottom ?? nm.top}</p>
@@ -156,7 +156,7 @@ export default function PlayerPage() {
       <SuspensionNotice s={p.suspension} />
 
       {tab === 'resumen' && (
-        <div className="m-stagger space-y-5">
+        <div className="m-stagger space-y-5 lg:grid lg:grid-cols-2 lg:items-start lg:gap-5 lg:space-y-0">
           <section className="m-cascade space-y-2">
             <Title n={p.next.length}>Próximos partidos</Title>
             {p.next.length === 0 && <p className="text-muted">No hay partidos programados.</p>}
@@ -168,9 +168,9 @@ export default function PlayerPage() {
             )}
           </section>
 
-          {main && <Teammates team={main} selfId={p.id ?? id} />}
+          {main && <div className="lg:order-3 lg:col-span-full"><Teammates team={main} selfId={p.id ?? id} /></div>}
 
-          <section className="m-cascade space-y-2">
+          <section className="m-cascade space-y-2 lg:order-2">
             <Title n={p.recent.length}>Partidos recientes</Title>
             {p.recent.length === 0 && <p className="text-muted">Todavía no hay resultados.</p>}
             {(moreDone ? p.recent : p.recent.slice(0, 5)).map((m) => <ResultRow key={m.id} m={m} teamIds={teamIds} />)}
@@ -185,23 +185,23 @@ export default function PlayerPage() {
       )}
 
       {tab === 'estadisticas' && (
-        <div className="m-stagger space-y-4">
+        <div className="m-stagger space-y-4 lg:grid lg:grid-cols-2 lg:items-start lg:gap-5 lg:space-y-0">
           {!p.stats || p.stats.total.played === 0 ? (
-            <p className="rounded-3xl border border-line bg-surface p-6 text-center text-sm text-muted">Todavía no hay partidos terminados con sus equipos.</p>
+            <p className="rounded-3xl border border-line bg-surface p-6 text-center text-sm text-muted lg:col-span-full">Todavía no hay partidos terminados con sus equipos.</p>
           ) : (
             <>
               <Block title="Con sus equipos" s={p.stats.total} />
               {['FOAM', 'CLOTH'].filter((k) => p.stats[k].played > 0).map((k) => <Block key={k} title={MODALITY[k]} s={p.stats[k]} />)}
             </>
           )}
-          <p className="text-[11px] text-muted">Son los resultados de sus equipos mientras formó parte de ellos. Las estadísticas individuales (quemadas y atajadas) llegan cuando se carguen en los partidos.</p>
+          <p className="text-[11px] text-muted lg:col-span-full">Son los resultados de sus equipos mientras formó parte de ellos. Las estadísticas individuales (quemadas y atajadas) llegan cuando se carguen en los partidos.</p>
         </div>
       )}
 
       {tab === 'carrera' && (
-        <section className="m-cascade space-y-2">
-          <Title n={p.teams.length + p.history.length}>Historial de equipos</Title>
-          {p.teams.length + p.history.length === 0 && <p className="text-muted">Todavía no tiene equipos.</p>}
+        <section className="m-cascade space-y-2 lg:grid lg:grid-cols-2 lg:gap-3 lg:space-y-0">
+          <div className="lg:col-span-full"><Title n={p.teams.length + p.history.length}>Historial de equipos</Title></div>
+          {p.teams.length + p.history.length === 0 && <p className="text-muted lg:col-span-full">Todavía no tiene equipos.</p>}
           {[...p.teams.map((t) => ({ ...t, from: t.since, to: null })), ...p.history].map((t) => (
             <Link key={t.teamId + t.branch + t.from} to={'/equipo/' + t.teamId} className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-3">
               <TeamBadge team={t} size="md" />

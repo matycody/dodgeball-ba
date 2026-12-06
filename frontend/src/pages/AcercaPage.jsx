@@ -26,10 +26,10 @@ const QUE_HACE = [
 
 export default function AcercaPage() {
   return (
-    <div className="m-stagger space-y-4">
+    <div className="m-stagger space-y-4 lg:grid lg:grid-cols-2 lg:items-start lg:gap-5 lg:space-y-0">
       {/* Banner */}
       <section
-        className="relative overflow-hidden rounded-3xl border border-line bg-surface p-5"
+        className="relative overflow-hidden rounded-3xl border border-line bg-surface p-5 lg:col-span-full"
         style={{ background: 'linear-gradient(135deg, color-mix(in srgb, var(--accent) 40%, var(--surface-2)) 0%, var(--surface) 75%)' }}
       >
         <Info size={120} strokeWidth={1.2} className="pointer-events-none absolute -right-5 -top-4 text-accent opacity-20" />
@@ -83,7 +83,7 @@ export default function AcercaPage() {
         </Link>
       </section>
 
-      <p className="px-1 text-xs text-muted">
+      <p className="px-1 text-xs text-muted lg:col-span-full">
         Desarrollada como Práctica Profesional Supervisada de la Tecnicatura en Programación, Universidad Nacional de Guillermo Brown.
       </p>
     </div>

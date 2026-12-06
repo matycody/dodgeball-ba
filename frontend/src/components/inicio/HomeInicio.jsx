@@ -342,7 +342,7 @@ export default function HomeInicio({ byId, loading, error, children }) {
               <h2 className="pt-2 text-xs font-bold uppercase tracking-widest text-muted">Todos los partidos</h2>
             </section>
           )}
-          <div key={(v.sel ?? '') + '|' + v.tCur} className="m-stagger space-y-4">
+          <div key={(v.sel ?? '') + '|' + v.tCur} className="m-stagger space-y-4 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4 lg:space-y-0">
           {v.groups.map((g) => {
             const capped = v.sel === 'none' && v.tCur === 'all' && !openGroups.has(g.id) && g.list.length > 3
             const rows = capped ? g.list.slice(0, 3) : g.list

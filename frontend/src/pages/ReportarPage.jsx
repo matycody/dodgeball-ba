@@ -83,8 +83,8 @@ export default function ReportarPage() {
   const ready = message.trim().length >= 5
 
   return (
-    <form onSubmit={send} className="m-stagger space-y-5 rounded-3xl border border-line bg-surface p-5">
-      <div className="flex items-start gap-3">
+    <form onSubmit={send} className="m-stagger space-y-5 rounded-3xl border border-line bg-surface p-5 lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-8 lg:gap-y-5 lg:space-y-0 lg:p-8">
+      <div className="flex items-start gap-3 lg:col-span-full">
         <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-accent-soft text-accent"><Bug size={22} /></div>
         <div className="min-w-0">
           <h1 className="text-xl font-extrabold leading-tight">Reportar un problema</h1>
@@ -92,7 +92,7 @@ export default function ReportarPage() {
         </div>
       </div>
 
-      <fieldset className="space-y-2">
+      <fieldset className="space-y-2 lg:row-span-2">
         <legend className="mb-2 text-sm font-bold">¿Qué tipo de problema es?</legend>
         <div className="m-cascade grid grid-cols-2 gap-2">
           {KINDS.map(([k, l, hint, Icon]) => {
@@ -108,13 +108,13 @@ export default function ReportarPage() {
         </div>
       </fieldset>
 
-      <div className="space-y-1.5">
+      <div className="space-y-1.5 lg:col-start-2">
         <label htmlFor="rep-msg" className="block text-sm font-bold">Contanos qué pasó</label>
         <textarea id="rep-msg" className={inputCls + ' min-h-36 text-sm text-fg'} maxLength={2000} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Qué estabas haciendo, qué esperabas que pasara y qué pasó en cambio." />
         <p className="text-right text-xs text-muted">{message.length} / 2000</p>
       </div>
 
-      <div className="space-y-2">
+      <div className="space-y-2 lg:col-start-2">
         <p className="text-sm font-bold">Capturas <span className="font-normal text-muted">(opcional, hasta {MAX_IMAGES})</span></p>
         {files.length > 0 && (
           <div className="grid grid-cols-3 gap-2">
@@ -135,20 +135,20 @@ export default function ReportarPage() {
       </div>
 
       {!user && (
-        <div className="space-y-1.5">
+        <div className="space-y-1.5 lg:col-span-full">
           <label htmlFor="rep-mail" className="block text-sm font-bold">Tu mail <span className="font-normal text-muted">(opcional)</span></label>
           <input id="rep-mail" type="email" className={inputCls + ' text-sm text-fg'} maxLength={120} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="nombre@mail.com" />
           <p className="text-xs text-muted">Solo lo usamos si necesitamos preguntarte algo sobre el reporte.</p>
         </div>
       )}
 
-      <div className="flex items-start gap-2 rounded-2xl border border-line bg-surface-2 p-3 text-xs text-muted">
+      <div className="flex items-start gap-2 rounded-2xl border border-line bg-surface-2 p-3 text-xs text-muted lg:col-span-full">
         <ShieldCheck size={16} className="mt-0.5 shrink-0 text-live" />
         <p>Con el reporte enviamos solos la pantalla en la que estabas, el tipo de dispositivo y los últimos errores técnicos. No se envía tu contraseña ni datos privados.</p>
       </div>
 
-      {err && <Alert onClose={() => setErr('')}>{err}</Alert>}
-      <Btn type="submit" tone="accent" disabled={busy || !ready} className="w-full">{busy ? 'Enviando…' : 'Enviar reporte'}</Btn>
+      {err && <div className="lg:col-span-full"><Alert onClose={() => setErr('')}>{err}</Alert></div>}
+      <Btn type="submit" tone="accent" disabled={busy || !ready} className="w-full lg:col-span-full">{busy ? 'Enviando…' : 'Enviar reporte'}</Btn>
     </form>
   )
 }

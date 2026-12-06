@@ -146,9 +146,9 @@ export default function TorneoPage() {
       </nav>
 
       {tab === 'resumen' && (
-        <div className="space-y-4">
+        <div className="space-y-4 lg:grid lg:grid-cols-2 lg:items-start lg:gap-5 lg:space-y-0">
           {t.champion && (
-            <div className="rounded-3xl border-2 border-warn bg-surface p-4 text-center">
+            <div className="rounded-3xl border-2 border-warn bg-surface p-4 text-center lg:col-span-full">
               <Trophy size={30} className="mx-auto text-warn" />
               <p className="mt-1 text-[11px] font-bold uppercase tracking-widest text-warn">Campeón del torneo</p>
               <div className="mt-2 flex flex-col items-center gap-2">
@@ -158,7 +158,7 @@ export default function TorneoPage() {
               {t.podium?.full && <Podium podium={t.podium} className="mt-4 border-0 bg-transparent p-0" />}
             </div>
           )}
-          {matches === null && <p className="text-muted">Cargando…</p>}
+          {matches === null && <p className="text-muted lg:col-span-full">Cargando…</p>}
           {matches && upcoming.length > 0 && (
             <Block title={upcoming.some((m) => m.status === 'LIVE') ? 'En vivo y próximos' : 'Próximos partidos'} action={upcoming.length > SHOWN && <button onClick={() => setTab('partidos')} className="flex items-center text-xs font-bold text-accent">Ver todos <ChevronRight size={14} /></button>}>
               <div className="m-cascade divide-y divide-line">{upcoming.slice(0, SHOWN).map((m) => <MatchRow key={m.id} m={m} flat />)}</div>
@@ -170,9 +170,9 @@ export default function TorneoPage() {
             </Block>
           )}
           {matches && upcoming.length === 0 && recent.length === 0 && (
-            <div className="rounded-2xl border border-line bg-surface p-4 text-sm">Todavía no hay partidos cargados en este torneo.</div>
+            <div className="rounded-2xl border border-line bg-surface p-4 text-sm lg:col-span-full">Todavía no hay partidos cargados en este torneo.</div>
           )}
-          {hasLeague && <button onClick={() => setTab('tabla')} className="flex w-full items-center justify-between rounded-2xl border border-line bg-surface px-4 py-3 text-sm font-bold">Ver clasificación <ChevronRight size={16} className="text-muted" /></button>}
+          {hasLeague && <button onClick={() => setTab('tabla')} className="flex w-full items-center justify-between rounded-2xl border border-line bg-surface px-4 py-3 text-sm font-bold lg:col-span-full">Ver clasificación <ChevronRight size={16} className="text-muted" /></button>}
         </div>
       )}
 
@@ -200,9 +200,9 @@ export default function TorneoPage() {
       {tab === 'equipos' && (
         <Block title={t.teams.length + (t.teams.length === 1 ? ' equipo' : ' equipos')}>
           {t.teams.length === 0 && <div className="px-4 py-3 text-sm">Todavía no hay equipos inscriptos.</div>}
-          <div className="m-cascade divide-y divide-line">
+          <div className="m-cascade divide-y divide-line lg:grid lg:grid-cols-2 lg:divide-y-0 xl:grid-cols-3">
             {t.teams.map(({ team }) => (
-              <div key={team.id} className="tap-row flex items-center gap-3 px-3 py-2.5">
+              <div key={team.id} className="tap-row flex items-center gap-3 px-3 py-2.5 lg:border-b lg:border-line">
                 <Link to={'/equipo/' + team.id} className="flex min-w-0 flex-1 items-center gap-3">
                   <TeamBadge team={team} size="sm" branch={t.branch} />
                   <span className="truncate font-bold">{team.name}</span>

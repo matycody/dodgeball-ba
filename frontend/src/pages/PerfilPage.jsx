@@ -96,14 +96,13 @@ export default function PerfilPage() {
   const field = 'w-full rounded-xl border border-line bg-surface-2 px-4 py-3 outline-none focus:border-accent'
 
   return (
-    <div className="m-stagger space-y-4">
-      {err && <p className="rounded-2xl border box-danger px-4 py-3 text-sm font-bold text-danger">{err}</p>}
-      {msg && <p className="rounded-2xl border box-live px-4 py-3 text-sm font-bold text-live">{msg}</p>}
+    <div className="m-stagger space-y-4 lg:grid lg:grid-cols-2 lg:items-start lg:gap-5 lg:space-y-0">
+      {err && <p className="rounded-2xl border box-danger px-4 py-3 text-sm font-bold text-danger lg:col-span-full">{err}</p>}
+      {msg && <p className="rounded-2xl border box-live px-4 py-3 text-sm font-bold text-live lg:col-span-full">{msg}</p>}
       {picker && <AvatarPicker busy={busy} onPick={pickAvatar} onClose={() => setPicker(false)} />}
-      <PlayerRequestBanner cta />
-      <SuspensionNotice s={sus} self />
+      <div className="space-y-4 empty:hidden lg:col-span-full"><PlayerRequestBanner cta /><SuspensionNotice s={sus} self /></div>
 
-      <div className="flex items-center gap-4 rounded-3xl border border-line bg-surface p-5">
+      <div className="flex items-center gap-4 rounded-3xl border border-line bg-surface p-5 lg:col-span-full">
         <div className="relative shrink-0">
           {data?.photoUrl ? (
             <img src={data.photoUrl} alt="" className="h-20 w-20 rounded-full object-cover" />

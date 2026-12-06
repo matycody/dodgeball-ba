@@ -266,7 +266,7 @@ export default function ReglasPage() {
   }
 
   return (
-    <div className="m-stagger space-y-4">
+    <div className="m-stagger space-y-4 lg:grid lg:grid-cols-2 lg:items-start lg:gap-5 lg:space-y-0">
       {/* Banner */}
       <section
         className="relative overflow-hidden rounded-3xl border border-line bg-surface p-5"
@@ -304,7 +304,7 @@ export default function ReglasPage() {
       </section>
 
       {/* Selector de modalidad */}
-      <div role="tablist" aria-label="Modalidad" className="grid grid-cols-2 gap-1.5 rounded-2xl border border-line bg-surface p-1.5">
+      <div role="tablist" aria-label="Modalidad" className="grid grid-cols-2 gap-1.5 rounded-2xl border border-line bg-surface p-1.5 lg:col-span-full">
         {Object.entries(MODOS).map(([k, v]) => (
           <button
             key={k}
@@ -320,7 +320,7 @@ export default function ReglasPage() {
       </div>
 
       {/* Cloth vs Foam de un vistazo */}
-      <section className="m-cascade overflow-hidden rounded-2xl border border-line bg-surface">
+      <section className="m-cascade overflow-hidden rounded-2xl border border-line bg-surface lg:col-span-full">
         <div className="grid grid-cols-[1.1fr_1fr_1fr] items-center gap-2 border-b border-line bg-surface-2 px-4 py-2.5 text-[11px] font-bold uppercase tracking-widest">
           <span className="text-muted">En un vistazo</span>
           <span className={modo === 'cloth' ? 'text-accent' : 'text-muted'}>Cloth</span>
@@ -336,7 +336,7 @@ export default function ReglasPage() {
       </section>
 
       {/* Secciones de la modalidad elegida */}
-      <div className="m-cascade space-y-2.5" key={modo}>
+      <div className="m-cascade space-y-2.5 lg:col-span-full lg:grid lg:grid-cols-2 lg:items-start lg:gap-3 lg:space-y-0" key={modo}>
         {m.secciones.map((s, i) => <Seccion key={s.title} {...s} open={i === 0} />)}
         <Seccion {...COMUN} />
 
@@ -359,16 +359,16 @@ export default function ReglasPage() {
       </div>
 
       {/* Juveniles y recreativas (comunes a ambas modalidades) */}
-      <div className="space-y-2.5">
-        <h2 className="px-1 pt-2 text-xs font-bold uppercase tracking-widest text-muted">Categorías juveniles y recreativas</h2>
+      <div className="space-y-2.5 lg:col-span-full lg:grid lg:grid-cols-2 lg:items-start lg:gap-3 lg:space-y-0">
+        <h2 className="px-1 pt-2 text-xs lg:col-span-full font-bold uppercase tracking-widest text-muted">Categorías juveniles y recreativas</h2>
         <Seccion Icon={GraduationCap} title="Adaptaciones juveniles (U11 a U18)" items={JUVENIL} />
         <Seccion Icon={Users} title="Adaptaciones recreativas (grassroots)" items={RECREATIVO} />
       </div>
 
       {/* Documentos */}
-      <section className="space-y-2.5 rounded-2xl border border-line bg-surface p-4">
+      <section className="space-y-2.5 rounded-2xl border border-line bg-surface p-4 lg:col-span-full">
         <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-muted"><FileText size={14} /> Documentos oficiales (PDF, en inglés)</h2>
-        <div className="m-cascade grid grid-cols-1 gap-2 min-[420px]:grid-cols-2">
+        <div className="m-cascade grid grid-cols-1 gap-2 min-[420px]:grid-cols-2 lg:grid-cols-3">
           {[DOCS.cloth, DOCS.foam, ...ADAPTACIONES].map((d) => (
             <a
               key={d.url}

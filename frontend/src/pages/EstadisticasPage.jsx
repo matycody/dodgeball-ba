@@ -194,9 +194,9 @@ function Resumen({ champ, rec, teamsCount }) {
   const t = rec?.totals
   const r = rec?.records
   return (
-    <div className="m-stagger space-y-3">
+    <div className="m-stagger space-y-3 lg:grid lg:grid-cols-2 lg:items-start lg:gap-5 lg:space-y-0">
       {last && (
-        <Link to={'/liga/' + last.id} className="flex items-center gap-3 rounded-3xl border border-accent bg-surface p-4">
+        <Link to={'/liga/' + last.id} className="flex items-center gap-3 rounded-3xl border border-accent bg-surface p-4 lg:col-span-full">
           <TeamBadge team={last.champion} size="lg" />
           <div className="min-w-0 flex-1">
             <p className="text-[11px] font-bold uppercase tracking-widest text-accent">Último campeón</p>
@@ -207,7 +207,7 @@ function Resumen({ champ, rec, teamsCount }) {
         </Link>
       )}
 
-      <div className="m-cascade grid grid-cols-2 gap-2">
+      <div className="m-cascade grid grid-cols-2 gap-2 lg:col-span-full lg:grid-cols-4">
         <Metric value={t?.matches} label="Partidos jugados" />
         <Metric value={t?.sets} label="Sets disputados" />
         <Metric value={t?.tournaments ?? (champ ? champ.tournaments.length : undefined)} label="Torneos cerrados" />
@@ -251,9 +251,9 @@ function Resumen({ champ, rec, teamsCount }) {
 
       {champ?.tournaments?.length > 0 && (
         <Card title="Campeones por torneo" action={<span className="text-xs text-muted">{champ.tournaments.length}</span>}>
-          <div className="m-cascade -mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+          <div className="m-cascade -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 lg:mx-0 lg:grid lg:grid-cols-2 lg:overflow-visible lg:px-0">
             {champ.tournaments.slice(0, 8).map((x) => (
-              <Link key={x.id} to={'/liga/' + x.id} className="w-36 shrink-0 rounded-2xl bg-surface-2 p-3">
+              <Link key={x.id} to={'/liga/' + x.id} className="w-36 shrink-0 rounded-2xl bg-surface-2 p-3 lg:w-auto">
                 <p className="truncate text-xs text-muted">{x.year} · {MODALITY[x.modality] ?? x.modality}</p>
                 <p className="truncate text-xs text-muted">{BRANCH[x.branch] ?? x.branch}</p>
                 <div className="mt-2 flex items-center gap-2"><TeamBadge team={x.champion} size="sm" /><span className="truncate text-sm font-extrabold">{x.champion.name}</span></div>
@@ -503,7 +503,7 @@ export default function EstadisticasPage() {
         <Card title="Torneos finalizados">
           {champ === null && <p className="text-muted">Cargando…</p>}
           {champ?.tournaments?.length === 0 && <p className="text-sm text-muted">No hay torneos finalizados con estos filtros.</p>}
-          <div className="m-cascade space-y-2">
+          <div className="m-cascade space-y-2 lg:grid lg:grid-cols-2 lg:gap-3 lg:space-y-0">
             {(champ?.tournaments ?? []).map((t) => (
               <Link key={t.id} to={'/liga/' + t.id} className="flex items-center gap-3 rounded-2xl bg-surface-2 p-3">
                 <div className="min-w-0 flex-1">
@@ -527,7 +527,7 @@ export default function EstadisticasPage() {
             <input className={inputCls + ' pl-10'} placeholder="Buscar equipo" value={q} onChange={(e) => setQ(e.target.value)} />
           </div>
           {team && <TeamStats teamId={team} filter={filter} />}
-          <div className="m-cascade space-y-1.5">
+          <div className="m-cascade space-y-1.5 lg:grid lg:grid-cols-3 lg:gap-2 lg:space-y-0 xl:grid-cols-4">
             {shown.map((t) => (
               <button key={t.id} type="button" onClick={() => { setTeam(t.id); window.scrollTo({ top: 0, behavior: 'smooth' }) }}
                 className={'flex w-full items-center gap-3 rounded-2xl border p-2.5 text-left ' + (team === t.id ? 'border-accent bg-accent-soft' : 'border-line bg-surface')}>
@@ -536,7 +536,7 @@ export default function EstadisticasPage() {
                 <ChevronRight size={16} className="text-muted" />
               </button>
             ))}
-            {shown.length === 0 && <p className="text-sm text-muted">Sin resultados.</p>}
+            {shown.length === 0 && <p className="text-sm text-muted lg:col-span-full">Sin resultados.</p>}
           </div>
         </>
       )}

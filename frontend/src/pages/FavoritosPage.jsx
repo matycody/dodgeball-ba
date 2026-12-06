@@ -105,10 +105,10 @@ export default function FavoritosPage() {
   )
 
   return (
-    <div className="m-stagger space-y-5">
-      <ErrorCard message={err} />
+    <div className="m-stagger space-y-5 lg:grid lg:grid-cols-2 lg:items-start lg:gap-5 lg:space-y-0">
+      <ErrorCard message={err} className="lg:col-span-full" />
 
-      <div className="flex items-start gap-2 overflow-hidden rounded-2xl border border-line bg-surface p-3">
+      <div className="flex items-start gap-2 overflow-hidden rounded-2xl border border-line bg-surface p-3 lg:col-span-full">
         <div className="flex min-w-0 flex-1 gap-3 overflow-x-auto pb-1">
           {(favs ?? []).map((f) => {
             const name = f.targetType === 'PLAYER' ? (f.nickname || f.name) : f.name
@@ -132,9 +132,9 @@ export default function FavoritosPage() {
       </div>
 
       {adding && (
-        <div className="space-y-3">
+        <div className="space-y-3 lg:col-span-full">
           <h2 className="text-xs font-bold uppercase tracking-widest text-muted">Torneos</h2>
-          <div className="m-cascade space-y-2">
+          <div className="m-cascade space-y-2 lg:grid lg:grid-cols-2 lg:gap-3 lg:space-y-0 xl:grid-cols-3">
             {tournaments.map((t) => (
               <div key={t.id} className="tap-card flex items-center gap-3 rounded-2xl border border-line bg-surface p-3">
                 <TeamBadge team={t} />
@@ -147,7 +147,7 @@ export default function FavoritosPage() {
             ))}
           </div>
           <h2 className="pt-2 text-xs font-bold uppercase tracking-widest text-muted">Equipos</h2>
-          <div className="m-cascade space-y-2">
+          <div className="m-cascade space-y-2 lg:grid lg:grid-cols-2 lg:gap-3 lg:space-y-0 xl:grid-cols-3">
             {teams.map((t) => (
               <div key={t.id} className="tap-card flex items-center gap-3 rounded-2xl border border-line bg-surface p-3">
                 <TeamBadge team={t} />
@@ -160,7 +160,7 @@ export default function FavoritosPage() {
       )}
 
       {!adding && !nothing && (
-        <div className="flex rounded-2xl border border-line bg-surface px-2" role="tablist">
+        <div className="flex rounded-2xl border border-line bg-surface px-2 lg:col-span-full" role="tablist">
           {[['partidos', 'Partidos'], ['posiciones', 'Posiciones']].map(([k, label]) => (
             <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={'flex-1 border-b-2 py-3 text-sm font-bold ' + (tab === k ? 'border-accent' : 'border-transparent text-muted')}>{label}</button>
           ))}
@@ -168,10 +168,10 @@ export default function FavoritosPage() {
       )}
 
       {!adding && tab === 'posiciones' && !nothing && (
-        <div className="m-cascade space-y-4">
+        <div className="m-cascade space-y-4 lg:col-span-full lg:grid lg:grid-cols-2 lg:items-start lg:gap-5 lg:space-y-0">
           {tourList === null && <p className="text-muted">Cargando…</p>}
           {tourList && favTours.size === 0 && favTeams.size === 0 && (
-            <p className="rounded-2xl border border-line bg-surface p-4 text-sm">Seguí equipos o torneos para ver sus posiciones acá.</p>
+            <p className="rounded-2xl border border-line bg-surface p-4 text-sm lg:col-span-full">Seguí equipos o torneos para ver sus posiciones acá.</p>
           )}
           {tourList && [...favTours].map((tid, i) => {
             const t = tourList.find((x) => x.id === tid)
@@ -216,15 +216,15 @@ export default function FavoritosPage() {
       {!adding && tab === 'partidos' && (
         <>
           {nothing && (
-            <div className="rounded-2xl border border-line bg-surface p-4 text-sm">
+            <div className="rounded-2xl border border-line bg-surface p-4 text-sm lg:col-span-full">
               Todavía no seguís a nadie. Tocá <strong>+</strong> para elegir tus equipos y torneos, o el corazón dentro de un partido, equipo o jugador.
             </div>
           )}
           {!nothing && favs !== null && cal !== null && days.ahead.length + days.past.length === 0 && (
-            <div className="rounded-2xl border border-line bg-surface p-4 text-sm">Tus equipos y torneos no tienen partidos cargados por ahora.</div>
+            <div className="rounded-2xl border border-line bg-surface p-4 text-sm lg:col-span-full">Tus equipos y torneos no tienen partidos cargados por ahora.</div>
           )}
           {days.ahead.map(section)}
-          {days.past.length > 0 && <h2 className="pt-2 text-xs font-bold uppercase tracking-widest text-muted">Anteriores</h2>}
+          {days.past.length > 0 && <h2 className="pt-2 text-xs font-bold uppercase tracking-widest text-muted lg:col-span-full">Anteriores</h2>}
           {days.past.map(section)}
         </>
       )}

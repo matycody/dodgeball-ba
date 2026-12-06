@@ -18,13 +18,13 @@ export default function EquiposListPage() {
   const list = useMemo(() => (teams ?? []).filter((t) => norm(t.name).includes(norm(q.trim()))), [teams, q])
 
   return (
-    <div className="m-cascade space-y-3">
-      <h2 className="text-xs font-bold uppercase tracking-widest text-muted">Equipos{teams ? ' · ' + list.length : ''}</h2>
-      <label className="flex items-center gap-2 rounded-2xl border border-line bg-surface px-4 py-3">
+    <div className="m-cascade space-y-3 lg:grid lg:grid-cols-3 lg:gap-3 lg:space-y-0 xl:grid-cols-4">
+      <h2 className="text-xs font-bold uppercase tracking-widest text-muted lg:col-span-full">Equipos{teams ? ' · ' + list.length : ''}</h2>
+      <label className="flex items-center gap-2 rounded-2xl border border-line bg-surface px-4 py-3 lg:col-span-full lg:max-w-md">
         <Search size={18} className="text-muted" />
         <input className="w-full bg-transparent outline-none" placeholder="Buscar equipo" value={q} onChange={(e) => setQ(e.target.value)} />
       </label>
-      <ErrorCard message={err} />
+      <ErrorCard message={err} className="lg:col-span-full" />
       {teams === null && !err && <p className="text-muted">Cargando…</p>}
       {teams && list.length === 0 && <p className="text-muted">No hay equipos que coincidan.</p>}
       {list.map((t) => (

@@ -34,10 +34,10 @@ export default function MisEstadisticasPage() {
 
   const t = d.total
   return (
-    <div className="m-stagger space-y-4">
-      <h1 className="text-2xl font-extrabold">Mis estadísticas</h1>
+    <div className="m-stagger space-y-4 lg:grid lg:grid-cols-2 lg:gap-5 lg:space-y-0">
+      <h1 className="text-2xl font-extrabold lg:col-span-full">Mis estadísticas</h1>
 
-      <section className="rounded-3xl border border-accent bg-surface p-4">
+      <section className="rounded-3xl border border-accent bg-surface p-4 lg:col-span-full lg:p-6">
         <div className="m-cascade flex flex-wrap gap-2">
           {d.teams.map((x) => (
             <Link key={x.id + x.branch} to={'/equipo/' + x.id} className="flex items-center gap-2 rounded-full bg-surface-2 py-1 pl-1 pr-3">
@@ -49,7 +49,7 @@ export default function MisEstadisticasPage() {
         </div>
         <div className="m-cascade mt-4 grid grid-cols-4 gap-2 text-center">
           {[['Jugados', t.played], ['Ganados', t.won], ['Empates', t.drawn], ['Perdidos', t.lost]].map(([l, v]) => (
-            <div key={l}><p className="text-2xl font-extrabold">{v}</p><p className="text-[10px] font-bold uppercase text-muted">{l}</p></div>
+            <div key={l}><p className="text-2xl font-extrabold lg:text-4xl">{v}</p><p className="text-[10px] font-bold uppercase text-muted">{l}</p></div>
           ))}
         </div>
         <div className="mt-4 flex items-center justify-between gap-3">

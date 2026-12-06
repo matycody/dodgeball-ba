@@ -193,7 +193,7 @@ export default function NoticiasPage() {
           {tab === 'mine' ? (teamIds ? 'Todavía no hay noticias de tus equipos.' : 'Seguí un equipo (desde su página) y acá vas a ver sus noticias.') : 'Todavía no hay noticias.'}
         </p>
       )}
-      <div className="m-cascade space-y-3">{(list ?? []).map((n) => <NewsCard key={n.id} n={n} />)}</div>
+      <div className="m-cascade space-y-3 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4 lg:space-y-0 xl:grid-cols-3">{(list ?? []).map((n) => <NewsCard key={n.id} n={n} />)}</div>
       {list && more && list.length > 0 && <button onClick={loadMore} className="w-full rounded-xl border border-line py-2.5 text-xs font-extrabold uppercase tracking-wide text-accent">Ver más</button>}
     </div>
   )

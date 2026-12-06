@@ -99,10 +99,10 @@ export default function NotificacionesPage() {
   }
 
   return (
-    <div className="space-y-4 pb-6">
-      <h1 className="text-2xl font-extrabold">Notificaciones</h1>
+    <div className="space-y-4 pb-6 lg:grid lg:grid-cols-12 lg:items-start lg:gap-5 lg:space-y-0">
+      <h1 className="text-2xl font-extrabold lg:col-span-full">Notificaciones</h1>
 
-      <section className="overflow-hidden rounded-2xl border border-line bg-surface">
+      <section className="overflow-hidden rounded-2xl border border-line bg-surface lg:col-span-7 lg:row-span-2">
         <div className="flex items-center gap-2 border-b border-line px-4 py-3">
           <p className="text-lg font-extrabold">Todas tus notificaciones</p>
           {unread > 0 && <span className="rounded-full bg-red-500 px-2 py-0.5 text-xs font-extrabold leading-none text-white">{unread}</span>}
@@ -134,7 +134,7 @@ export default function NotificacionesPage() {
         )}
       </section>
 
-      <section className="rounded-2xl border border-line bg-surface p-4">
+      <section className="rounded-2xl border border-line bg-surface p-4 lg:col-span-5">
         <div className="flex items-center gap-3">
           <div className="min-w-0 flex-1">
             <p className="font-extrabold">Avisos fuera de la web</p>
@@ -147,7 +147,7 @@ export default function NotificacionesPage() {
         {err && <p role="alert" className="mt-3 text-sm font-semibold text-red-400">{err}</p>}
       </section>
 
-      <section className="rounded-2xl border border-line bg-surface">
+      <section className="rounded-2xl border border-line bg-surface lg:col-span-5">
         <p className="px-4 pt-4 font-extrabold">Qué avisos querés recibir afuera</p>
         <p className="px-4 pb-2 text-sm text-muted">Lo que silencies acá deja de llegar al celular, pero sigue apareciendo en la campana.</p>
         {GROUPS.map((g) => (

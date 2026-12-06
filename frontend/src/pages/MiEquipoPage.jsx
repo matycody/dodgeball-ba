@@ -69,8 +69,8 @@ export default function MiEquipoPage() {
   if (teams.length === 1) return <Navigate to={'/equipo/' + teams[0].teamId} replace />
 
   return (
-    <div className="m-cascade space-y-5">
-      <h1 className="text-xs font-bold uppercase tracking-widest text-muted">Mis equipos · {teams.length}</h1>
+    <div className="m-cascade space-y-5 lg:grid lg:grid-cols-2 lg:gap-5 lg:space-y-0 xl:grid-cols-3">
+      <h1 className="text-xs font-bold uppercase tracking-widest text-muted lg:col-span-full">Mis equipos · {teams.length}</h1>
       {teams.map((t) => <TeamCard key={t.teamId + t.branch} t={t} next={next[t.teamId + t.branch]} />)}
     </div>
   )

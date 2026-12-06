@@ -99,7 +99,7 @@ export default function MisPartidosPage() {
         <div className="m-cascade mt-3 grid grid-cols-4 gap-2 text-center">
           {[['Próx.', upcoming.length, ''], ['G', rec.G, 'text-live'], ['E', rec.E, ''], ['P', rec.P, 'text-danger']].map(([k, v, c]) => (
             <div key={k} className="rounded-2xl bg-surface-2 py-2">
-              <p className={'font-mono text-xl font-extrabold tabular-nums ' + c}>{v}</p>
+              <p className={'font-mono text-xl font-extrabold tabular-nums lg:text-3xl ' + c}>{v}</p>
               <p className="text-[11px] font-bold uppercase tracking-widest text-muted">{k}</p>
             </div>
           ))}
@@ -120,8 +120,8 @@ export default function MisPartidosPage() {
       </div>
 
       {tab === 'proximos' && (
-        <section className="m-cascade space-y-3">
-          {upcoming.length === 0 && <p className="rounded-3xl border border-line bg-surface p-6 text-center text-sm text-muted">Sin partidos próximos.</p>}
+        <section className="m-cascade space-y-3 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4 lg:space-y-0">
+          {upcoming.length === 0 && <p className="rounded-3xl border border-line bg-surface p-6 text-center text-sm text-muted lg:col-span-full">Sin partidos próximos.</p>}
           {live.map((m) => <MatchCard key={m.id} m={m} featured />)}
           {groups.map((g) => (
             <div key={g.id} className="overflow-hidden rounded-2xl border border-line bg-surface">
@@ -138,11 +138,11 @@ export default function MisPartidosPage() {
       )}
 
       {tab === 'jugados' && (
-        <section className="m-cascade space-y-2">
-          {past.length === 0 && <p className="rounded-3xl border border-line bg-surface p-6 text-center text-sm text-muted">Todavía no jugaste ninguno.</p>}
+        <section className="m-cascade space-y-2 lg:grid lg:grid-cols-2 lg:gap-3 lg:space-y-0">
+          {past.length === 0 && <p className="rounded-3xl border border-line bg-surface p-6 text-center text-sm text-muted lg:col-span-full">Todavía no jugaste ninguno.</p>}
           {(moreDone ? past : past.slice(0, MAX_DONE)).map((m) => <ResultRow key={m.id} m={m} teamIds={myIds} />)}
           {past.length > MAX_DONE && (
-            <button onClick={() => setMoreDone((v) => !v)} className="w-full rounded-2xl border border-line bg-surface py-2 text-sm font-bold">
+            <button onClick={() => setMoreDone((v) => !v)} className="w-full rounded-2xl border border-line bg-surface py-2 text-sm font-bold lg:col-span-full">
               {moreDone ? 'Ver menos' : 'Ver todos (' + past.length + ')'}
             </button>
           )}

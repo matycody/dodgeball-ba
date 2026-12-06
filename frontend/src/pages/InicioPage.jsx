@@ -32,7 +32,7 @@ export default function InicioPage() {
   const { byId, loading, error } = useMatchesStore()
 
   const shortcuts = (
-      <div className="flex gap-2">
+      <div className="flex gap-2 lg:hidden">
         {[
           ...GENERAL.slice(0, 3),
           ...(role.includes('Organizador') || role.includes('Árbitro') || user?.roles?.includes('PLAYER') || menu.includes('asignaciones') ? [ITEMS.asignaciones] : []),

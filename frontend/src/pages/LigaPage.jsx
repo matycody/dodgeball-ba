@@ -53,7 +53,7 @@ function ActiveCard({ t }) {
 // Torneo terminado: fila compacta con el campeón
 function FinishedRow({ t }) {
   return (
-    <div className="tap-row flex items-center gap-3 px-3 py-3">
+    <div className="tap-row flex items-center gap-3 px-3 py-3 lg:bg-surface">
       <Link to={'/liga/' + t.id} className="flex min-w-0 flex-1 items-center gap-3">
         <TeamBadge team={t.champion ?? { name: t.name, logo: t.logo }} size="md" />
         <div className="min-w-0 flex-1">
@@ -142,12 +142,12 @@ export default function LigaPage() {
         </div>
       )}
 
-      {tab === 'ACTIVE' && <div className="m-cascade space-y-3">{active.map((t) => <ActiveCard key={t.id} t={t} />)}</div>}
+      {tab === 'ACTIVE' && <div className="m-cascade space-y-3 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4 lg:space-y-0 xl:grid-cols-3">{active.map((t) => <ActiveCard key={t.id} t={t} />)}</div>}
 
       {tab === 'FINISHED' && groups.map((y) => (
         <section key={y} className="space-y-2">
           <h2 className="text-sm font-extrabold">{y}</h2>
-          <div className="m-cascade divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
+          <div className="m-cascade divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface lg:grid lg:grid-cols-2 lg:gap-px lg:divide-y-0 lg:bg-line xl:grid-cols-3">
             {finished.filter((t) => t.year === y).map((t) => <FinishedRow key={t.id} t={t} />)}
           </div>
         </section>

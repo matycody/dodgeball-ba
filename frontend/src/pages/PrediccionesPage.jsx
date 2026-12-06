@@ -40,8 +40,8 @@ function Destacados({ open, renderCard }) {
       {groups.map(([title, sub, list]) => (
         <section key={title}>
           <p className="mb-2 flex items-baseline gap-2"><span className="text-sm font-extrabold">{title}</span><span className="rounded-full border border-line bg-surface px-2.5 py-0.5 text-[11px] text-muted [text-shadow:none]">{sub}</span></p>
-          <div className="m-cascade -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-1">
-            {list.map((m) => <div key={m.id} className="w-[85%] max-w-sm shrink-0 snap-start">{renderCard(m)}</div>)}
+          <div className="m-cascade -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-1 lg:mx-0 lg:grid lg:grid-cols-3 lg:items-start lg:overflow-visible lg:px-0">
+            {list.map((m) => <div key={m.id} className="w-[85%] max-w-sm shrink-0 snap-start lg:w-auto lg:max-w-none">{renderCard(m)}</div>)}
           </div>
         </section>
       ))}
@@ -64,8 +64,8 @@ function ByDay({ list, renderCard, limit = 6 }) {
   return (
     <div className="m-stagger space-y-4">
       {(all ? days : days.slice(0, limit)).map(([d, ms]) => (
-        <section key={d} className="m-cascade space-y-2">
-          <p className="text-sm font-extrabold">{d === 'sin-fecha' ? 'Sin fecha' : dayTab(d)}</p>
+        <section key={d} className="m-cascade space-y-2 lg:grid lg:grid-cols-2 lg:items-start lg:gap-3 lg:space-y-0 xl:grid-cols-3">
+          <p className="text-sm font-extrabold lg:col-span-full">{d === 'sin-fecha' ? 'Sin fecha' : dayTab(d)}</p>
           {ms.map((m) => <div key={m.id}>{renderCard(m)}</div>)}
         </section>
       ))}
@@ -206,7 +206,7 @@ export default function PrediccionesPage() {
         ))}
       </div>
 
-      <div className="m-cascade -mx-4 flex gap-2 overflow-x-auto px-4" role="tablist">
+      <div className="m-cascade -mx-4 flex gap-2 overflow-x-auto px-4 lg:mx-0 lg:flex-wrap lg:px-0" role="tablist">
         {TABS.map(([k, l]) => <Pill key={k} on={tab === k} onClick={() => setTab(k)}>{l}</Pill>)}
       </div>
       {err && <p className="text-sm text-danger">{err}</p>}
@@ -230,7 +230,7 @@ export default function PrediccionesPage() {
 
       {tab === 'torneos' && (open === null ? <Skeleton /> : openTournaments.length === 0 ? <Empty>No hay torneos con partidos abiertos.</Empty> : (
         <div className="m-stagger space-y-4">
-          <div className="-mx-4 flex gap-2 overflow-x-auto px-4">
+          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 lg:mx-0 lg:flex-wrap lg:px-0">
             {openTournaments.map((t) => <Pill key={t.id} on={curT === t.id} onClick={() => setTId(t.id)}>{t.name}</Pill>)}
           </div>
           <ByDay list={open.filter((m) => m.tournamentId === curT)} renderCard={(m) => <PredictCard m={m} info={m.prode} onPick={onPick} showTournament={false} />} />
@@ -273,7 +273,7 @@ export default function PrediccionesPage() {
 
       {tab === 'clasificacion' && (
         <div className="space-y-3">
-          <div className="-mx-4 flex gap-2 overflow-x-auto px-4">
+          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 lg:mx-0 lg:flex-wrap lg:px-0">
             <Pill on={rankScope === 'general'} onClick={() => setRankScope('general')}>General {new Date().getFullYear()}</Pill>
             {tournaments.map((t) => <Pill key={t.id} on={rankScope === t.id} onClick={() => setRankScope(t.id)}>{t.name}</Pill>)}
           </div>
