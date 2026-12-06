@@ -45,7 +45,7 @@ export default function StandingsView({ tournamentId, finished, branch = null })
             rows: s.standings.map((r) => ({ ...r, pointsFor: r.setsFor, pointsAgainst: r.setsAgainst, pointDiff: r.setsFor - r.setsAgainst, form: formOf.get(r.team.id) })), // al congelar se guardan los puntos de juego
           }))
         })
-      : api('GET', '/tournaments/' + tournamentId + '/standings').then((d) => d.stages)
+      : api('GET', '/tournaments/' + tournamentId + '/standings?live=1').then((d) => d.stages) // en vivo: cuenta los partidos que se están jugando
     req.then((s) => alive && setStages(s)).catch((e) => alive && setErr(e.message))
     return () => { alive = false }
   }, [tournamentId, finished, tick])
@@ -54,7 +54,7 @@ export default function StandingsView({ tournamentId, finished, branch = null })
   useEffect(() => {
     if (finished) return undefined
     let timer
-    const onUpdated = () => { clearTimeout(timer); timer = setTimeout(() => setTick((x) => x + 1), 1200) }
+    const onUpdated = () => { clearTimeout(timer); timer = setTimeout(() => setTick((x) => x + 1), 350) }
     socket.emit('matches:subscribe')
     socket.on('match:updated', onUpdated)
     return () => { clearTimeout(timer); socket.off('match:updated', onUpdated); socket.emit('matches:unsubscribe') }
@@ -102,10 +102,18 @@ export default function StandingsView({ tournamentId, finished, branch = null })
                   <tr key={r.team.id} data-flip={s.id + ':' + r.team.id} className={'m-row border-t border-line text-center ' + (ZONE_CLS[zone] ?? '')} style={{ '--d': base + 160 + Math.min(i, 14) * 80 + 'ms' }}>
                     <td className="px-3 py-2 text-left"><span className={'grid h-6 w-6 place-items-center rounded-full text-xs font-extrabold tabular-nums ' + (ZONE_POS[zone] ?? '')}>{i + 1}</span></td>
                     <td className="px-2 py-2 text-left">
-                      <Link to={'/equipo/' + r.team.id} className="flex items-center gap-2">
-                        <TeamBadge team={r.team} size="sm" branch={branch} />
-                        <span className="truncate font-semibold">{r.team.name}</span>
-                      </Link>
+                      <div className="flex items-center gap-2">
+                        <Link to={'/equipo/' + r.team.id} className="flex min-w-0 items-center gap-2">
+                          <TeamBadge team={r.team} size="sm" branch={branch} />
+                          <span className="truncate font-semibold">{r.team.name}</span>
+                        </Link>
+                        {r.live && (
+                          <Link to={'/partido/' + r.live.matchId} title={'En vivo contra ' + r.live.vs.name} className="flex shrink-0 items-center gap-1.5 rounded-full bg-danger/15 px-2 py-0.5 text-[11px] font-extrabold tabular-nums text-danger">
+                            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-danger" />
+                            {r.live.scoreFor}-{r.live.scoreAgainst}
+                          </Link>
+                        )}
+                      </div>
                     </td>
                     <td className="px-2 py-2">{r.played}</td>
                     <td className="px-2 py-2">{r.won}</td>
@@ -137,6 +145,12 @@ export default function StandingsView({ tournamentId, finished, branch = null })
               {s.relegations > 0 && <span className="flex items-center gap-1.5 text-danger"><span className="h-2.5 w-2.5 rounded-sm bg-danger" /> {s.relegations === 1 ? 'Desciende' : 'Descienden ' + s.relegations}</span>}
               {(s.playoffPositions?.length > 0) && <span className="flex items-center gap-1.5 text-warn"><span className="h-2.5 w-2.5 rounded-sm bg-warn" /> Playoff de ascenso/permanencia</span>}
             </div>
+          )}
+          {s.rows.some((r) => r.live) && (
+            <p className="flex items-center gap-1.5 px-4 pt-2 text-[11px] font-bold text-danger">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-danger" />
+              En vivo: los partidos que se están jugando cuentan como si terminaran ahora y la tabla se actualiza con cada set.
+            </p>
           )}
           <p className="px-4 pb-3 pt-2 text-[11px] text-muted">
             J jugados · G ganados · E empatados · P perdidos · PJ puntos de juego · PC puntos en contra · DP diferencia de puntos · Últimas: V ganó, E empató, D perdió

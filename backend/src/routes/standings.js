@@ -8,7 +8,8 @@ router.get('/:id/standings', async (req, res) => {
   try {
     const stageId = req.query.stageId ? String(req.query.stageId) : null;
     const admin = Boolean(req.user && req.user.roles && req.user.roles.includes('ADMIN')); // con el torneo pausado la organización sigue viendo la tabla
-    const data = await computeStandings(req.params.id, stageId, admin);
+    const live = req.query.live === '1'; // tabla en vivo: cuenta los partidos en juego (solo la pide la pantalla de posiciones)
+    const data = await computeStandings(req.params.id, stageId, admin, live);
     if (!data) return res.status(404).json({ error: 'Torneo no encontrado' });
     if (stageId && !data.stages.length) return res.status(404).json({ error: 'Zona no encontrada' });
     res.json(data);

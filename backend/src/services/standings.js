@@ -76,7 +76,7 @@ function buildTable(stage, t, matches, criteria, penalties = []) {
   const rows = new Map(
     stage.teams.map((x) => [
       x.teamId,
-      { teamId: x.teamId, team: x.team, played: 0, won: 0, drawn: 0, lost: 0, points: 0, setsFor: 0, setsAgainst: 0, setDiff: 0, pointsFor: 0, pointsAgainst: 0, pointDiff: 0, penalty: 0, form: [] },
+      { teamId: x.teamId, team: x.team, played: 0, won: 0, drawn: 0, lost: 0, points: 0, setsFor: 0, setsAgainst: 0, setDiff: 0, pointsFor: 0, pointsAgainst: 0, pointDiff: 0, penalty: 0, form: [], live: null },
     ]),
   );
   const results = [];
@@ -86,15 +86,17 @@ function buildTable(stage, t, matches, criteria, penalties = []) {
   for (const m of [...matches].sort((x, y) => when(x) - when(y))) {
     // Un partido finalizado sin ningún set decidido (0-0) es un empate: suma como jugado, igual que en la racha de las tarjetas
     const decided = matchResult(m);
-    if (!decided) matchesWithoutSets++;
+    const isLive = m.status === 'LIVE'; // solo llega si se pidió la tabla "en vivo": cuenta como si terminara ahora, pero no es un resultado final
+    if (!decided && !isLive) matchesWithoutSets++;
     const r = decided ?? { setsA: 0, setsB: 0 };
     const a = rows.get(m.teamAId);
     const b = rows.get(m.teamBId);
     if (!a || !b) continue;
     results.push({ a: a.teamId, b: b.teamId, setsA: r.setsA, setsB: r.setsB });
     const pts = matchPoints(m);
-    for (const [row, mine, theirs, pf, pa] of [[a, r.setsA, r.setsB, pts.a, pts.b], [b, r.setsB, r.setsA, pts.b, pts.a]]) {
-      row.form.push(mine > theirs ? 'V' : mine === theirs ? 'E' : 'D'); // últimos resultados, del más viejo al más nuevo
+    for (const [row, mine, theirs, pf, pa, rival] of [[a, r.setsA, r.setsB, pts.a, pts.b, b], [b, r.setsB, r.setsA, pts.b, pts.a, a]]) {
+      if (isLive) row.live = { matchId: m.id, vs: { id: rival.team.id, name: rival.team.name }, scoreFor: pf, scoreAgainst: pa }; // partido en juego de este equipo
+      else row.form.push(mine > theirs ? 'V' : mine === theirs ? 'E' : 'D'); // últimos resultados, del más viejo al más nuevo (el partido en juego todavía no es un resultado)
       row.played++;
       row.setsFor += mine;
       row.setsAgainst += theirs;
@@ -155,11 +157,12 @@ function buildTable(stage, t, matches, criteria, penalties = []) {
 }
 
 // Tabla de posiciones de las zonas de liga de un torneo (o de una sola con stageId).
-// Se calcula siempre desde los partidos finalizados.
+// Se calcula desde los partidos finalizados.
 // withPaused: la organización ve la tabla con los partidos que ocultó la pausa del torneo
+// includeLive: además cuenta los partidos en juego como si terminaran ahora (tabla "en vivo", solo para mostrar; llaves y cierres usan la tabla sin esto)
 const STAGE_INCLUDE = { teams: { include: { team: { select: TEAM_SELECT } } }, penalties: { select: { id: true, teamId: true, points: true, kind: true, missing: true, reason: true, createdAt: true }, orderBy: { createdAt: 'asc' } } };
 const STAGE_ORDER = [{ phase: 'asc' }, { tier: 'asc' }, { name: 'asc' }];
-const MATCH_SELECT = { stageId: true, modality: true, teamAId: true, teamBId: true, finishedAt: true, scheduledAt: true, sets: { select: { winnerTeamId: true } } };
+const MATCH_SELECT = { id: true, status: true, stageId: true, modality: true, teamAId: true, teamBId: true, finishedAt: true, scheduledAt: true, sets: { select: { winnerTeamId: true } } };
 
 // Arma la respuesta de un torneo a partir de sus datos ya leídos (la misma para uno solo o para varios juntos)
 function assemble(t, stages, matches) {
@@ -188,7 +191,7 @@ function assemble(t, stages, matches) {
   };
 }
 
-async function computeStandingsRaw(tournamentId, stageId = null, withPaused = false) {
+async function computeStandingsRaw(tournamentId, stageId = null, withPaused = false, includeLive = false) {
   const t = await prisma.tournament.findUnique({
     where: { id: tournamentId },
     include: { tiebreakers: { orderBy: { order: 'asc' } } },
@@ -202,7 +205,7 @@ async function computeStandingsRaw(tournamentId, stageId = null, withPaused = fa
   });
   const matches = stages.length
     ? await prisma.match.findMany({
-        where: { stageId: { in: stages.map((s) => s.id) }, status: 'FINISHED', ...(withPaused ? { OR: [{ hiddenAt: null }, { hiddenByPause: true }] } : { hiddenAt: null }) },
+        where: { stageId: { in: stages.map((s) => s.id) }, status: includeLive ? { in: ['FINISHED', 'LIVE'] } : 'FINISHED', ...(withPaused ? { OR: [{ hiddenAt: null }, { hiddenByPause: true }] } : { hiddenAt: null }) },
         select: MATCH_SELECT,
       })
     : [];
@@ -247,6 +250,6 @@ async function computeStandingsMany(tournamentIds) {
 }
 
 // Con memoria corta: el Inicio pide las tablas de cada torneo en cada carga
-const computeStandings = (tournamentId, stageId = null, withPaused = false) => memo('standings|' + tournamentId + '|' + (stageId ?? '') + '|' + (withPaused ? 'p' : ''), () => computeStandingsRaw(tournamentId, stageId, withPaused));
+const computeStandings = (tournamentId, stageId = null, withPaused = false, includeLive = false) => memo('standings|' + tournamentId + '|' + (stageId ?? '') + '|' + (withPaused ? 'p' : '') + (includeLive ? 'L' : ''), () => computeStandingsRaw(tournamentId, stageId, withPaused, includeLive));
 
 module.exports = { computeStandings, computeStandingsMany, buildTable, matchPoints };
