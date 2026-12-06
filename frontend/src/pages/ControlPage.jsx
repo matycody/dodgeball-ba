@@ -325,7 +325,7 @@ export default function ControlPage() {
   })
 
   return (
-    <div className="space-y-4 lg:grid lg:grid-cols-3 lg:gap-5 lg:space-y-0">
+    <div className="space-y-4 lg:grid lg:grid-cols-4 lg:gap-5 lg:space-y-0">
       <div className="space-y-4 lg:col-span-full">
       {leaveModal}
       {perms?.tableLockedBy && (
@@ -375,7 +375,7 @@ export default function ControlPage() {
       </div>
 
       <div className="space-y-4 lg:contents lg:space-y-0">
-      <div className="hidden rounded-3xl border border-line bg-surface p-5 sm:block lg:order-1 lg:flex lg:flex-col lg:justify-center">
+      <div className="hidden rounded-3xl border border-line bg-surface p-5 sm:block lg:order-1 lg:col-span-2 lg:flex lg:flex-col lg:justify-center">
         <Versus
           branch={m?.branch}
           a={a}
@@ -428,8 +428,8 @@ export default function ControlPage() {
         </div>
       )}
 
-      <div className="space-y-4 lg:order-3 lg:self-start">
-      <div className="rounded-3xl border border-line bg-surface p-4">
+      <div className="space-y-4 lg:contents lg:space-y-0">
+      <div className="rounded-3xl border border-line bg-surface p-4 lg:order-3 lg:self-start">
         <p className="mb-3 text-xs font-bold uppercase tracking-widest text-muted">Tiempo del partido</p>
         <div className="grid grid-cols-2 gap-2">
           <Btn disabled={!can} tone={half === 1 ? 'accent' : 'base'} onClick={() => changeHalf(1)}>1er tiempo</Btn>
@@ -443,7 +443,7 @@ export default function ControlPage() {
       </div>
 
       {hasTablePanel && (
-        <div className="space-y-3 rounded-3xl border border-line bg-surface p-4">
+        <div className="space-y-3 rounded-3xl border border-line bg-surface p-4 lg:order-3 lg:self-start">
           <p className="text-xs font-bold uppercase tracking-widest text-muted">Mesa</p>
 
           {(perms.canReady || perms.canUnready) && (
@@ -496,17 +496,19 @@ export default function ControlPage() {
       </div>
 
       <div className="space-y-4 lg:contents lg:space-y-0">
-      <div className="space-y-4 lg:order-3 lg:self-start">
       {live && (
-        <TimeoutCard tick={tick} can={can} half={half} send={send} nameA={a?.name ?? 'Equipo A'} nameB={b?.name ?? 'Equipo B'} />
+        <div className="lg:order-3 lg:self-start">
+          <TimeoutCard tick={tick} can={can} half={half} send={send} nameA={a?.name ?? 'Equipo A'} nameB={b?.name ?? 'Equipo B'} />
+        </div>
       )}
 
       {(live || m.status === 'READY') && (
-        <SanctionsCard suspended={suspended} m={m} tick={tick} items={sanctions} nameA={a?.name} nameB={b?.name} always control={{ can, send }} />
+        <div className="lg:order-3 lg:self-start">
+          <SanctionsCard suspended={suspended} m={m} tick={tick} items={sanctions} nameA={a?.name} nameB={b?.name} always control={{ can, send }} />
+        </div>
       )}
-      </div>
 
-      <div className="lg:order-3 lg:self-start">
+      <div className="lg:order-4 lg:col-span-full">
       <MatchRosterToggle
         teamA={a} teamB={b} branch={m.branch} matchId={m.id} attendanceKey={sheetTick}
         sheet={perms && (perms.isAdmin || (perms.isTable && !perms.tableLockedBy)) && m.status !== 'CANCELLED'

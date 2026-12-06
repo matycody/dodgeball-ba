@@ -150,7 +150,7 @@ export default function SanctionsCard({ m, tick, items, control, nameA, nameB, a
           {['A', 'B'].map((side) => (
             <div key={side}>
               <p className="mb-1 truncate text-xs font-bold text-muted">{names[side]}</p>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-2 2xl:grid-cols-4">
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-2">
                 {kinds.map((k) => (
                   <button key={k} disabled={!control.can} onClick={() => open(side, k)} className="flex items-center justify-center gap-1.5 rounded-xl border border-line bg-surface-2 py-2.5 text-xs font-extrabold disabled:opacity-40 lg:py-3.5 lg:text-sm">
                     {k === 'WARNING'
