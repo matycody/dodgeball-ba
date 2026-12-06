@@ -12,23 +12,22 @@ const linkCls = (on) =>
 const isOn = (items, pathname) => items.some((it) => matchPath({ path: it.to, end: navEnd(it.to) }, pathname))
 
 // Desplegable: se abre al pasar el mouse (o al tocar), se cierra al sacar el mouse, tocar afuera, con Escape o al cambiar de pantalla
-function Dropdown({ label, title, items }) {
-  const [open, setOpen] = useState(false)
+function Dropdown({ label, title, items, open, setOpen }) {
   const ref = useRef(null)
   const timer = useRef(null)
   const { pathname } = useLocation()
-  useEffect(() => { setOpen(false) }, [pathname])
+  useEffect(() => { setOpen(null) }, [pathname]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => clearTimeout(timer.current), [])
-  const enter = () => { clearTimeout(timer.current); setOpen(true) }
-  const leave = () => { clearTimeout(timer.current); timer.current = setTimeout(() => setOpen(false), 150) }
+  const enter = () => { clearTimeout(timer.current); setOpen(title) }
+  const leave = () => { clearTimeout(timer.current); timer.current = setTimeout(() => setOpen((k) => (k === title ? null : k)), 150) }
   useEffect(() => {
     if (!open) return undefined
-    const away = (e) => { if (!ref.current?.contains(e.target)) setOpen(false) }
-    const esc = (e) => { if (e.key === 'Escape') setOpen(false) }
+    const away = (e) => { if (!ref.current?.contains(e.target)) setOpen(null) }
+    const esc = (e) => { if (e.key === 'Escape') setOpen(null) }
     document.addEventListener('mousedown', away)
     document.addEventListener('keydown', esc)
     return () => { document.removeEventListener('mousedown', away); document.removeEventListener('keydown', esc) }
-  }, [open])
+  }, [open]) // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div ref={ref} className="relative" onMouseEnter={enter} onMouseLeave={leave}>
       <button type="button" aria-haspopup="menu" aria-expanded={open} onClick={enter} className={linkCls(isOn(items, pathname) || open)}>
@@ -61,6 +60,7 @@ function Dropdown({ label, title, items }) {
 }
 
 export default function TopNav() {
+  const [openKey, setOpenKey] = useState(null) // un solo desplegable abierto a la vez
   const menu = useAuthStore((s) => s.menu) ?? []
   const loggedIn = !!useAuthStore((s) => s.user)
   const partidos = menu.includes('partidos') ? ITEMS.partidos : { to: '/partidos', label: 'Partidos' }
@@ -79,7 +79,7 @@ export default function TopNav() {
       {fixed.map((it) => (
         <NavLink key={it.to + it.label} to={it.to} end={navEnd(it.to)} className={({ isActive }) => linkCls(isActive)}>{it.label}</NavLink>
       ))}
-      {groups.map((g) => <Dropdown key={g.title} label={g.title === 'Administración' ? 'Administración' : g.title} title={g.title} items={g.items} />)}
+      {groups.map((g) => <Dropdown key={g.title} label={g.title} title={g.title} items={g.items} open={openKey === g.title} setOpen={setOpenKey} />)}
     </nav>
   )
 }
