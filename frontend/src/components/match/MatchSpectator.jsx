@@ -203,7 +203,7 @@ function Details({ m, staffOnly = false, withVenue = false }) {
           </div>
         )}
         {venue && (
-          <div className="hidden space-y-3 lg:block">
+          <div className="space-y-3">
             <h2 className="text-lg font-extrabold">Ubicación</h2>
             <VenueInfo venue={m.venue} className="w-full" />
           </div>
@@ -333,9 +333,12 @@ export default function MatchSpectator({ m, tick, over, notice, onCloseNotice, s
               <TimeoutBanner tick={tick} nameA={m.teamA?.name ?? 'Equipo A'} nameB={m.teamB?.name ?? 'Equipo B'} />
             </div>
           )}
-          <div className="lg:order-3 lg:col-span-2">
-            <PredictBox matchId={m.id} teamA={m.teamA} teamB={m.teamB} />
-          </div>
+          {/* las predicciones solo se muestran antes del partido; después quedan en su pestaña */}
+          {(m.status === 'SCHEDULED' || m.status === 'READY') && (
+            <div className="lg:order-3 lg:col-span-2">
+              <PredictBox matchId={m.id} teamA={m.teamA} teamB={m.teamB} />
+            </div>
+          )}
           </div>
           <div className="space-y-5 lg:contents lg:space-y-0">
           <div className="lg:order-2">
