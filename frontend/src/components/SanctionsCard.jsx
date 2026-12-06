@@ -82,9 +82,9 @@ export default function SanctionsCard({ m, tick, items, control, nameA, nameB, a
 
       <div className="grid grid-cols-2 gap-2 text-center">
         {['A', 'B'].map((side) => (
-          <div key={side} className="rounded-2xl bg-surface-2 p-2">
-            <p className="truncate text-xs font-bold">{names[side]}</p>
-            <p className={'font-mono text-lg font-extrabold ' + (playing(side, tick, items) < TEAM_SIZE ? 'text-warn' : 'text-muted')}>
+          <div key={side} className={'rounded-2xl bg-surface-2 p-2' + (control ? ' lg:flex lg:items-center lg:justify-center lg:gap-4 lg:p-3' : '')}>
+            <p className="truncate text-xs font-bold lg:text-sm">{names[side]}</p>
+            <p className={'whitespace-nowrap font-mono text-lg font-extrabold ' + (playing(side, tick, items) < TEAM_SIZE ? 'text-warn' : 'text-muted')}>
               Juega con {playing(side, tick, items)}
             </p>
           </div>
@@ -113,8 +113,8 @@ export default function SanctionsCard({ m, tick, items, control, nameA, nameB, a
       )}
 
       {control && active.length > 0 && (
-        <div className="space-y-1.5">
-          <p className="text-[11px] font-bold uppercase tracking-widest text-muted">Casilla de sancionados</p>
+        <div className="space-y-1.5 lg:grid lg:grid-cols-2 lg:gap-1.5 lg:space-y-0">
+          <p className="text-[11px] font-bold uppercase tracking-widest text-muted lg:col-span-2">Casilla de sancionados</p>
           {active.map((s) => (
             <div key={s.id} className="flex items-center gap-2 rounded-xl bg-surface-2 px-3 py-2 text-sm">
               <Chip kind={s.kind} />
@@ -123,13 +123,13 @@ export default function SanctionsCard({ m, tick, items, control, nameA, nameB, a
               {control && <button onClick={() => control.send('match:sanction:remove', { sanctionId: s.id })} className="text-xs font-bold text-danger" aria-label="Deshacer">✕</button>}
             </div>
           ))}
-          <p className="text-[11px] text-muted">El tiempo corre solo mientras corre el partido.</p>
+          <p className="text-[11px] text-muted lg:col-span-2">El tiempo corre solo mientras corre el partido.</p>
         </div>
       )}
 
       {control && history.length > 0 && (
-        <div className="space-y-1.5">
-          <p className="text-[11px] font-bold uppercase tracking-widest text-muted">Registro</p>
+        <div className="space-y-1.5 lg:grid lg:grid-cols-2 lg:gap-1.5 lg:space-y-0">
+          <p className="text-[11px] font-bold uppercase tracking-widest text-muted lg:col-span-2">Registro</p>
           {history.map((s) => (
             <div key={s.id} className="flex items-center gap-2 rounded-xl bg-surface-2 px-3 py-2 text-xs">
               <Chip kind={s.kind} />
@@ -146,11 +146,11 @@ export default function SanctionsCard({ m, tick, items, control, nameA, nameB, a
       )}
 
       {control && (
-        <div className="space-y-2">
+        <div className="space-y-2 lg:grid lg:grid-cols-2 lg:gap-5 lg:space-y-0">
           {['A', 'B'].map((side) => (
             <div key={side}>
               <p className="mb-1 truncate text-xs font-bold text-muted">{names[side]}</p>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-2">
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                 {kinds.map((k) => (
                   <button key={k} disabled={!control.can} onClick={() => open(side, k)} className="flex items-center justify-center gap-1.5 rounded-xl border border-line bg-surface-2 py-2.5 text-xs font-extrabold disabled:opacity-40 lg:py-3.5 lg:text-sm">
                     {k === 'WARNING'
@@ -161,7 +161,7 @@ export default function SanctionsCard({ m, tick, items, control, nameA, nameB, a
               </div>
             </div>
           ))}
-          {m.modality === 'CLOTH' && <p className="text-[11px] text-muted">En Cloth la salida en falso no se sanciona: las 5 pelotas pasan al otro equipo.</p>}
+          {m.modality === 'CLOTH' && <p className="text-[11px] text-muted lg:col-span-2">En Cloth la salida en falso no se sanciona: las 5 pelotas pasan al otro equipo.</p>}
         </div>
       )}
 
