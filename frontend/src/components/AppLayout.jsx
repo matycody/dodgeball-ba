@@ -73,7 +73,7 @@ export default function AppLayout() {
   }, [look])
 
   return (
-    <div className={'mx-auto flex min-h-screen max-w-2xl flex-col lg:max-w-[1280px]' + (motion ? ' motion-ok' : '')}>
+    <div className={'mx-auto flex min-h-screen max-w-2xl flex-col lg:max-w-[1280px] 2xl:max-w-[1536px]' + (motion ? ' motion-ok' : '')}>
       {(!user || fondo === 'cancha') && <AuthBackground still={!motion} />}
       {motion && !!user && fondo !== 'cancha' && <EscudoBackground />} {/* Fondos animados: sin sesión o con Cancha, la cancha vacía (quieta, sin animación, en las pantallas de operación); con Escudo DBA, el escudo armado de a poco (no en pantallas de operación) */}
       <header className="sticky top-0 z-30 menu-glass px-3 pb-3 sm:px-4 pt-[calc(0.75rem+env(safe-area-inset-top))] lg:px-6 lg:pb-0">

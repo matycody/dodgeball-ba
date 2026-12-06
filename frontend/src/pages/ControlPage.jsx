@@ -78,19 +78,19 @@ function Clock({ label, timer, time, paused, can, send, color }) {
           {paused ? 'Pausado' : 'En marcha'}
         </span>
       </div>
-      <p className={'my-3 hidden text-center font-mono sm:block text-[clamp(2.5rem,16vw,3.75rem)] font-extrabold tabular-nums ' + color}>{showTime(time)}</p>
-      <div className="grid grid-cols-2 gap-2">
+      <p className={'my-3 hidden text-center font-mono sm:block text-[clamp(2.5rem,16vw,3.75rem)] font-extrabold tabular-nums lg:text-7xl ' + color}>{showTime(time)}</p>
+      <div className="grid grid-cols-2 gap-2 lg:grid-cols-3">
         <Btn
           disabled={!can}
           tone={paused ? 'live' : 'base'}
           onClick={() => send(paused ? 'match:resume' : 'match:pause', { target: timer })}
-          className="col-span-2"
+          className="col-span-2 lg:col-span-3"
         >
           {paused ? <Play size={18} /> : <Pause size={18} />} {paused ? 'Reanudar' : 'Pausar'}
         </Btn>
         <Btn disabled={!can} onClick={() => send('match:adjust', { timer, seconds: -10 })}><Minus size={16} /> 10s</Btn>
         <Btn disabled={!can} onClick={() => send('match:adjust', { timer, seconds: 10 })}><Plus size={16} /> 10s</Btn>
-        <Btn disabled={!can} onClick={() => send('match:reset', { timer })} className="col-span-2">
+        <Btn disabled={!can} onClick={() => send('match:reset', { timer })} className="col-span-2 lg:col-span-1">
           <RotateCcw size={16} /> Reiniciar
         </Btn>
       </div>
@@ -325,7 +325,7 @@ export default function ControlPage() {
   })
 
   return (
-    <div className="space-y-4 lg:grid lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-start lg:gap-5 lg:space-y-0">
+    <div className="space-y-4 lg:grid lg:grid-cols-3 lg:gap-5 lg:space-y-0">
       <div className="space-y-4 lg:col-span-full">
       {leaveModal}
       {perms?.tableLockedBy && (
@@ -374,8 +374,8 @@ export default function ControlPage() {
 
       </div>
 
-      <div className="space-y-4">
-      <div className="hidden rounded-3xl border border-line bg-surface p-5 sm:block">
+      <div className="space-y-4 lg:contents lg:space-y-0">
+      <div className="hidden rounded-3xl border border-line bg-surface p-5 sm:block lg:order-1 lg:flex lg:flex-col lg:justify-center">
         <Versus
           branch={m?.branch}
           a={a}
@@ -400,25 +400,25 @@ export default function ControlPage() {
           tone="accent"
           disabled={!perms?.canControlClock}
           onClick={() => send('match:start', { target: 'both' })}
-          className="w-full py-4 text-base"
+          className="w-full py-4 text-base lg:order-2 lg:col-span-full"
         >
           <Play size={20} /> Iniciar partido
         </Btn>
       )}
 
       {m.status === 'SCHEDULED' && !perms?.canReady && (
-        <p className="rounded-2xl border border-line bg-surface p-4 text-center text-sm text-muted">
+        <p className="rounded-2xl border border-line bg-surface p-4 text-center text-sm text-muted lg:order-2 lg:col-span-full">
           El partido todavía no está habilitado. La mesa tiene que habilitarlo.
         </p>
       )}
 
-      <div className="hidden gap-3 sm:grid sm:grid-cols-2">
+      <div className="hidden gap-3 sm:grid sm:grid-cols-2 lg:order-1 lg:col-span-2">
         <Clock label="Partido" timer="match" time={tick?.matchTime} paused={tick?.isMatchPaused ?? true} can={can} send={send} color="text-live" />
         <Clock label="Set" timer="set" time={tick?.setTime} paused={tick?.isSetPaused ?? true} can={can} send={send} color="text-live" />
       </div>
 
       {live && (
-        <div className="hidden grid-cols-2 gap-2 sm:grid">
+        <div className="hidden grid-cols-2 gap-2 sm:grid lg:order-2 lg:col-span-full">
           <Btn tone="live" disabled={!can} onClick={() => send('match:resume', { target: 'both' })}>
             <Play size={18} /> Iniciar ambos
           </Btn>
@@ -428,6 +428,7 @@ export default function ControlPage() {
         </div>
       )}
 
+      <div className="space-y-4 lg:order-3 lg:self-start">
       <div className="rounded-3xl border border-line bg-surface p-4">
         <p className="mb-3 text-xs font-bold uppercase tracking-widest text-muted">Tiempo del partido</p>
         <div className="grid grid-cols-2 gap-2">
@@ -490,10 +491,12 @@ export default function ControlPage() {
           )}
         </div>
       )}
+      </div>
 
       </div>
 
-      <div className="space-y-4">
+      <div className="space-y-4 lg:contents lg:space-y-0">
+      <div className="space-y-4 lg:order-3 lg:self-start">
       {live && (
         <TimeoutCard tick={tick} can={can} half={half} send={send} nameA={a?.name ?? 'Equipo A'} nameB={b?.name ?? 'Equipo B'} />
       )}
@@ -501,12 +504,15 @@ export default function ControlPage() {
       {(live || m.status === 'READY') && (
         <SanctionsCard suspended={suspended} m={m} tick={tick} items={sanctions} nameA={a?.name} nameB={b?.name} always control={{ can, send }} />
       )}
+      </div>
 
+      <div className="lg:order-3 lg:self-start">
       <MatchRosterToggle
         teamA={a} teamB={b} branch={m.branch} matchId={m.id} attendanceKey={sheetTick}
         sheet={perms && (perms.isAdmin || (perms.isTable && !perms.tableLockedBy)) && m.status !== 'CANCELLED'
           ? <MatchSheetPanel embedded match={m} teamA={a} teamB={b} onConfirmed={() => setSheetTick((x) => x + 1)} /> : null}
       />
+      </div>
       </div>
     </div>
   )
