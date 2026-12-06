@@ -179,7 +179,7 @@ function useStaff(id) {
   return staff
 }
 
-function Details({ m, staffOnly = false }) {
+function Details({ m, staffOnly = false, withVenue = false }) {
   const staff = useStaff(m.id)
   const names = (list) => list.map((x) => x.team?.name ?? x.name).filter(Boolean).join(' · ')
   const refs = staff ? names(staff.referees) : ''
@@ -192,17 +192,28 @@ function Details({ m, staffOnly = false }) {
     </>
   )
   if (staffOnly) {
-    if (!refs && !table) return null
+    const venue = withVenue && m.venue
+    if (!refs && !table && !venue) return null
     return (
-      <section className="space-y-3">
-        <h2 className="text-lg font-extrabold">Árbitros y mesa</h2>
-        <div className="divide-y divide-line rounded-2xl border border-line bg-surface">{staffRows}</div>
+      <section className="space-y-3 lg:grid lg:grid-cols-2 lg:items-start lg:gap-5 lg:space-y-0">
+        {(refs || table) && (
+          <div className="space-y-3">
+            <h2 className="text-lg font-extrabold">Árbitros y mesa</h2>
+            <div className="divide-y divide-line rounded-2xl border border-line bg-surface">{staffRows}</div>
+          </div>
+        )}
+        {venue && (
+          <div className="hidden space-y-3 lg:block">
+            <h2 className="text-lg font-extrabold">Ubicación</h2>
+            <VenueInfo venue={m.venue} className="w-full" />
+          </div>
+        )}
       </section>
     )
   }
   return (
-    <section className="space-y-3">
-      <h2 className="text-lg font-extrabold">Información del partido</h2>
+    <section className="space-y-3 lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-5 lg:gap-y-3 lg:space-y-0">
+      <h2 className="text-lg font-extrabold lg:col-span-2">Información del partido</h2>
       <div className="divide-y divide-line rounded-2xl border border-line bg-surface">
         <p className="flex items-center gap-3 px-4 py-3 text-sm font-bold"><CalendarDays size={18} className="text-muted" /> {when}</p>
         {m.tournament?.id && (
@@ -314,7 +325,7 @@ export default function MatchSpectator({ m, tick, over, notice, onCloseNotice, s
         <div className="space-y-5 lg:grid lg:grid-cols-2 lg:items-start lg:gap-5 lg:space-y-0">
           <div className="space-y-5 lg:contents lg:space-y-0">
           {(m.status === 'LIVE' || tick) && !over && (
-            <div className="space-y-5">
+            <div className="space-y-5 lg:order-1">
               <div className="grid grid-cols-2 gap-3">
                 <ClockCard label="Partido" time={tick?.matchTime} paused={tick?.isMatchPaused ?? true} />
                 <ClockCard label="Set" time={tick?.setTime} paused={tick?.isSetPaused ?? true} />
@@ -322,17 +333,17 @@ export default function MatchSpectator({ m, tick, over, notice, onCloseNotice, s
               <TimeoutBanner tick={tick} nameA={m.teamA?.name ?? 'Equipo A'} nameB={m.teamB?.name ?? 'Equipo B'} />
             </div>
           )}
-          <div>
+          <div className="lg:order-3 lg:col-span-2">
             <PredictBox matchId={m.id} teamA={m.teamA} teamB={m.teamB} />
           </div>
           </div>
           <div className="space-y-5 lg:contents lg:space-y-0">
-          <div>
+          <div className="lg:order-2">
             <ScoreTimeline m={m} sanctions={sanctions ?? []} timeouts={timeouts} />
           </div>
           {/* antes del partido el resumen queda corto: se muestra la información completa (fecha, modalidad, reglas, árbitros y mesa, cancha) */}
-          <div>
-            <Details m={m} staffOnly={m.status !== 'READY' && m.status !== 'SCHEDULED'} />
+          <div className="lg:order-4 lg:col-span-2">
+            <Details m={m} staffOnly={m.status !== 'READY' && m.status !== 'SCHEDULED'} withVenue />
           </div>
           </div>
         </div>
