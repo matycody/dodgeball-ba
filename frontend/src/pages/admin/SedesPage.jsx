@@ -5,6 +5,7 @@ import { api, apiUpload } from '../../lib/api'
 import { VenueImage } from '../../components/VenueInfo'
 import { Btn, Alert, inputCls } from '../../components/ui'
 import { useConfirm } from '../../components/ConfirmProvider'
+import ImageCropper from '../../components/ImageCropper'
 import { mapLinks } from '../../lib/maps'
 
 const EMPTY = { name: '', address: '', latitude: '', longitude: '', mapUrl: '', courts: '', notes: '' }
@@ -23,6 +24,7 @@ export default function SedesPage() {
   const [err, setErr] = useState('')
   const [ok, setOk] = useState('')
   const [busy, setBusy] = useState(false)
+  const [crop, setCrop] = useState(null) // foto elegida, pendiente de ajustar
   const [reading, setReading] = useState(false)
   const [readMsg, setReadMsg] = useState('')
   const [pic, setPic] = useState(null) // { file, url } foto nueva elegida
@@ -148,8 +150,9 @@ export default function SedesPage() {
               if (!f) return
               if (!f.type.startsWith('image/')) return setErr('El archivo no es una imagen')
               if (f.size > 15 * 1024 * 1024) return setErr('La imagen supera los 15 MB')
-              setPic({ file: f, url: URL.createObjectURL(f) }); setDropPic(false)
+              setCrop(f)
             }} />
+            {crop && <ImageCropper file={crop} aspect={2} outW={1200} title="Ajustá la foto de la sede" onCancel={() => setCrop(null)} onDone={(f) => { setCrop(null); setPic({ file: f, url: URL.createObjectURL(f) }); setDropPic(false) }} />}
             <div className="flex flex-wrap gap-2">
               <Btn type="button" disabled={busy} onClick={() => picRef.current?.click()}><ImagePlus size={16} /> {pic || (form.image && !dropPic) ? 'Cambiar foto' : 'Elegir foto'}</Btn>
               {(pic || (form.image && !dropPic)) && <Btn type="button" disabled={busy} onClick={() => { setPic(null); setDropPic(true) }}>Quitar foto</Btn>}

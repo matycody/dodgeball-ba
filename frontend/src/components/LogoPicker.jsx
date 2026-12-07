@@ -1,11 +1,13 @@
-﻿import { useRef } from 'react'
+﻿import { useRef, useState } from 'react'
 import { ImagePlus } from 'lucide-react'
 import TeamBadge from './TeamBadge'
+import ImageCropper from './ImageCropper'
 
 const MAX = 15 * 1024 * 1024
 
 export default function LogoPicker({ name, src, onPick, onClear, onError, disabled, label = 'Escudo' }) {
   const ref = useRef(null)
+  const [crop, setCrop] = useState(null) // archivo elegido, pendiente de ajustar
 
   const change = (e) => {
     const f = e.target.files?.[0]
@@ -13,7 +15,7 @@ export default function LogoPicker({ name, src, onPick, onClear, onError, disabl
     if (!f) return
     if (!f.type.startsWith('image/')) return onError?.('El archivo no es una imagen')
     if (f.size > MAX) return onError?.('La imagen supera los 15 MB')
-    onPick(f)
+    setCrop(f)
   }
 
   return (
@@ -35,6 +37,7 @@ export default function LogoPicker({ name, src, onPick, onClear, onError, disabl
         <p className="text-[11px] text-muted">Cualquier imagen · máx. 15 MB</p>
       </div>
       <input ref={ref} type="file" accept="image/*" onChange={change} className="hidden" />
+      {crop && <ImageCropper file={crop} aspect={1} png outW={512} title={'Ajustá: ' + label.toLowerCase()} onCancel={() => setCrop(null)} onDone={(f) => { setCrop(null); onPick(f) }} />}
     </div>
   )
 }

@@ -6,6 +6,7 @@ import { Btn, Alert, Skeleton, inputCls } from '../components/ui'
 import { useAuthStore } from '../stores/authStore'
 import { useFavorites } from '../stores/favoritesStore'
 import { useConfirm } from '../components/ConfirmProvider'
+import ImageCropper from '../components/ImageCropper'
 
 const ago = (iso) => {
   const min = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000))
@@ -48,13 +49,17 @@ function Editor({ initial, teams, onSaved, onCancel }) {
   const set = (k, v) => setF((p) => ({ ...p, [k]: v }))
   const [up, setUp] = useState(false)
   const fileRef = useRef(null)
+  const [crop, setCrop] = useState(null)
   const pickFile = async (e) => {
     const file = e.target.files?.[0]
     e.target.value = ''
     if (!file) return
     if (!file.type.startsWith('image/')) return setErr('El archivo no es una imagen')
     if (file.size > 15 * 1024 * 1024) return setErr('La imagen supera los 15 MB')
-    setUp(true); setErr('')
+    setCrop(file)
+  }
+  const uploadCropped = async (file) => {
+    setCrop(null); setUp(true); setErr('')
     try { const r = await apiUpload('/photos/news-image', file); set('imageUrl', r.url) } catch (e2) { setErr(e2.message) } finally { setUp(false) }
   }
   const save = async () => {
@@ -78,6 +83,7 @@ function Editor({ initial, teams, onSaved, onCancel }) {
           {f.imageUrl && <Btn tone="danger" onClick={() => set('imageUrl', '')} disabled={busy || up}>Quitar</Btn>}
         </div>
         <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={pickFile} />
+        {crop && <ImageCropper file={crop} aspect={2} outW={1200} title="Ajustá la imagen de la noticia" onCancel={() => setCrop(null)} onDone={uploadCropped} />}
         <input className={inputCls} placeholder="O pegá el enlace de una imagen (https)" value={f.imageUrl} onChange={(e) => set('imageUrl', e.target.value)} />
       </div>
       <select className={inputCls} value={f.teamId} onChange={(e) => set('teamId', e.target.value)}>

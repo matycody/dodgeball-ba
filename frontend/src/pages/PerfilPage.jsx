@@ -14,6 +14,7 @@ import MenuPrefsCard from '../components/MenuPrefsCard'
 import CuentaCard from '../components/CuentaCard'
 import SuspensionNotice from '../components/SuspensionNotice'
 import AvatarPicker from '../components/AvatarPicker'
+import ImageCropper from '../components/ImageCropper'
 import { AccountCard } from '../components/AccountMenu'
 
 function Card({ title, children }) {
@@ -43,6 +44,7 @@ export default function PerfilPage() {
   const [pub, setPub] = useState({ showNickname: true, showNumber: true, showAge: false, showPhoto: false })
   const [confirmDelete, setConfirmDelete] = useState(false)
   const [picker, setPicker] = useState(false)
+  const [crop, setCrop] = useState(null) // foto elegida, pendiente de ajustar
 
   const load = () => api('GET', '/me/profile').then(setData).catch((e) => setErr(e.message))
   useEffect(() => { load() }, [])
@@ -68,6 +70,10 @@ export default function PerfilPage() {
     if (!f) return
     if (!f.type.startsWith('image/')) return setErr('El archivo no es una imagen')
     if (f.size > 15 * 1024 * 1024) return setErr('La imagen supera los 15 MB')
+    setCrop(f)
+  }
+  const uploadCropped = (f) => {
+    setCrop(null)
     run(async () => { await apiUploadPhoto(f); await load(); await refreshProfile() }, 'Foto actualizada')
   }
 
@@ -95,6 +101,7 @@ export default function PerfilPage() {
       {err && <p className="rounded-2xl border box-danger px-4 py-3 text-sm font-bold text-danger lg:col-span-full">{err}</p>}
       {msg && <p className="rounded-2xl border box-live px-4 py-3 text-sm font-bold text-live lg:col-span-full">{msg}</p>}
       {picker && <AvatarPicker busy={busy} onPick={pickAvatar} onClose={() => setPicker(false)} />}
+      {crop && <ImageCropper file={crop} aspect={1} round outW={600} title="Ajustá tu foto" onCancel={() => setCrop(null)} onDone={uploadCropped} />}
       <div className="space-y-4 empty:hidden lg:col-span-full"><PlayerRequestBanner cta /><SuspensionNotice s={sus} self /></div>
 
       <div className="flex items-center gap-4 rounded-3xl border border-line bg-surface p-5 lg:col-span-full">
