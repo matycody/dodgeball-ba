@@ -14,8 +14,10 @@ export default function ImageCropper({ file, aspect = 1, round = false, png = fa
   const [off, setOff] = useState({ x: 0, y: 0 }) // desplazamiento del centro de la imagen respecto del centro del marco, en px del marco
   const [busy, setBusy] = useState(false)
   const drag = useRef(null)
+  const ptrs = useRef(new Map()) // punteros activos (1 dedo = mover, 2 dedos = pellizcar para zoom)
+  const pinch = useRef(null)
 
-  const FW = Math.min(typeof window === 'undefined' ? 320 : window.innerWidth - 72, aspect > 1 ? 440 : 320)
+  const FW = Math.min(typeof window === 'undefined' ? 320 : window.innerWidth - 72, aspect > 1 ? 440 : 380)
   const FH = FW / aspect
 
   useEffect(() => {
@@ -47,15 +49,26 @@ export default function ImageCropper({ file, aspect = 1, round = false, png = fa
     setOff((o) => clamp(o, nz))
   }
 
+  const dist = () => { const [a, b] = [...ptrs.current.values()]; return Math.hypot(a.x - b.x, a.y - b.y) || 1 }
   const down = (e) => {
     e.currentTarget.setPointerCapture(e.pointerId)
-    drag.current = { x: e.clientX, y: e.clientY, ox: off.x, oy: off.y }
+    ptrs.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+    if (ptrs.current.size === 2) { pinch.current = { d: dist(), z: zoom }; drag.current = null }
+    else drag.current = { x: e.clientX, y: e.clientY, ox: off.x, oy: off.y }
   }
   const move = (e) => {
+    if (!ptrs.current.has(e.pointerId)) return
+    ptrs.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+    if (ptrs.current.size === 2 && pinch.current) { setZ(pinch.current.z * dist() / pinch.current.d); return }
     if (!drag.current) return
     setOff(clamp({ x: drag.current.ox + e.clientX - drag.current.x, y: drag.current.oy + e.clientY - drag.current.y }))
   }
-  const up = () => { drag.current = null }
+  const up = (e) => {
+    ptrs.current.delete(e.pointerId)
+    pinch.current = null
+    const rest = [...ptrs.current.values()][0]
+    drag.current = rest ? { x: rest.x, y: rest.y, ox: off.x, oy: off.y } : null
+  }
   const frame = useRef(null)
   const zRef = useRef(null)
   zRef.current = (dy) => setZ(zoom * (dy < 0 ? 1.08 : 1 / 1.08))
@@ -133,7 +146,7 @@ export default function ImageCropper({ file, aspect = 1, round = false, png = fa
               />
               <ZoomIn size={18} className="shrink-0 text-muted" />
             </div>
-            <p className="mt-2 text-center text-xs text-muted">Arrastrá la imagen para moverla y usá el zoom para acomodarla.</p>
+            <p className="mt-2 text-center text-xs text-muted">Arrastrá la imagen para moverla; con dos dedos, la rueda o el deslizador la agrandás o achicás.</p>
           </>
         )}
 

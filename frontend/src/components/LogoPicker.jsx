@@ -37,7 +37,7 @@ export default function LogoPicker({ name, src, onPick, onClear, onError, disabl
         <p className="text-[11px] text-muted">Cualquier imagen · máx. 15 MB</p>
       </div>
       <input ref={ref} type="file" accept="image/*" onChange={change} className="hidden" />
-      {crop && <ImageCropper file={crop} aspect={1} png outW={512} title={'Ajustá: ' + label.toLowerCase()} onCancel={() => setCrop(null)} onDone={(f) => { setCrop(null); onPick(f) }} />}
+      {crop && <ImageCropper file={crop} aspect={1} round png outW={512} title={'Ajustá: ' + label.toLowerCase()} onCancel={() => setCrop(null)} onDone={(f) => { setCrop(null); onPick(f) }} />}
     </div>
   )
 }
