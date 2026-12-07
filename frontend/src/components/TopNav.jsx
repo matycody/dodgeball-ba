@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { NavLink, matchPath, useLocation } from 'react-router-dom'
 import { ChevronDown } from 'lucide-react'
 import { useAuthStore } from '../stores/authStore'
@@ -15,9 +15,19 @@ const isOn = (items, pathname) => items.some((it) => matchPath({ path: it.to, en
 function Dropdown({ label, title, items, open, setOpen }) {
   const ref = useRef(null)
   const timer = useRef(null)
+  const panel = useRef(null)
+  const [dx, setDx] = useState(0) // corrimiento horizontal para que el panel no se salga de la pantalla
   const { pathname } = useLocation()
   useEffect(() => { setOpen(null) }, [pathname]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => clearTimeout(timer.current), [])
+  useLayoutEffect(() => {
+    if (!open) { setDx(0); return }
+    const el = panel.current
+    if (!el) return
+    const r = el.getBoundingClientRect()
+    const over = r.right - (window.innerWidth - 12)
+    setDx(over > 0 ? -Math.min(over, Math.max(0, r.left - 12)) : 0)
+  }, [open])
   const enter = () => { clearTimeout(timer.current); setOpen(title) }
   const leave = () => { clearTimeout(timer.current); timer.current = setTimeout(() => setOpen((k) => (k === title ? null : k)), 150) }
   useEffect(() => {
@@ -35,7 +45,7 @@ function Dropdown({ label, title, items, open, setOpen }) {
         <ChevronDown size={14} className={open ? 'rotate-180' : ''} />
       </button>
       {open && (
-        <div className="absolute left-0 top-full z-40 pt-1">
+        <div ref={panel} className="absolute left-0 top-full z-40 pt-1" style={dx ? { transform: `translateX(${dx}px)` } : undefined}>
         <div role="menu" className="w-[min(34rem,90vw)] rounded-2xl border border-line bg-surface p-4 shadow-2xl">
           <p className="px-3 pb-2 text-[11px] font-bold uppercase tracking-widest text-accent">{title}</p>
           <div className="grid grid-cols-2 gap-0.5">
