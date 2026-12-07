@@ -75,21 +75,16 @@ export default function PerfilPage() {
     run(async () => { await api('PUT', '/me/photo/avatar', { id }); setPicker(false); await load(); await refreshProfile() }, 'Foto actualizada')
   }
 
-  const saveExtras = () => {
+  const saveProfile = () => {
     if (num !== '' && !/^\d{1,3}$/.test(num)) return setErr('El número tiene que estar entre 0 y 999')
+    if (p?.isPlayer && pub.showAge && !birth) return setErr('Para mostrar tu edad cargá tu fecha de nacimiento')
     run(async () => {
-      await api('PATCH', '/me/profile', { nickname: nick.trim() || null, number: num === '' ? null : Number(num) })
+      const body = { nickname: nick.trim() || null, number: num === '' ? null : Number(num) }
+      if (p?.isPlayer) Object.assign(body, { birthDate: birth || null }, pub)
+      await api('PATCH', '/me/profile', body)
       await load()
       await refreshProfile()
-    }, 'Datos guardados')
-  }
-
-  const savePublic = () => {
-    if (pub.showAge && !birth) return setErr('Para mostrar tu edad cargá tu fecha de nacimiento')
-    run(async () => {
-      await api('PATCH', '/me/profile', { birthDate: birth || null, ...pub })
-      await load()
-    }, 'Banner actualizado')
+    }, 'Perfil guardado')
   }
 
   const initials = (user?.email ?? '?').slice(0, 2).toUpperCase()
@@ -135,70 +130,8 @@ export default function PerfilPage() {
         </div>
       </div>
 
-      <AccountCard />
-
-      <CuentaCard run={run} busy={busy} setErr={setErr} />
-
-      {p && (
-        <Card title="Apodo y número (opcional)">
-          <div className="space-y-3">
-            <label className="block text-xs text-muted">Apodo
-              <input
-                className={field + ' mt-1'}
-                placeholder="Reemplaza tu nombre en la app"
-                maxLength={30}
-                value={nick}
-                onChange={(e) => setNick(e.target.value)}
-              />
-            </label>
-            <label className="block text-xs text-muted">Número (0 a 999)
-              <input
-                className={field + ' mt-1 font-mono'}
-                placeholder="Ej.: 7"
-                inputMode="numeric"
-                maxLength={3}
-                value={num}
-                onChange={(e) => setNum(e.target.value.replace(/\D/g, '').slice(0, 3))}
-              />
-            </label>
-            <button
-              disabled={busy}
-              onClick={saveExtras}
-              className="w-full rounded-2xl bg-accent py-3 font-extrabold text-black disabled:opacity-40"
-            >
-              Guardar
-            </button>
-            <p className="text-[11px] text-muted">Dejalos vacíos para volver a mostrar tu nombre y ocultar el número.</p>
-          </div>
-        </Card>
-      )}
-
-      {p?.isPlayer && (
-        <Card title="Mi banner público (opcional)">
-          <div className="space-y-3">
-            <p className="text-xs text-muted">Cualquier persona puede ver tu banner de jugador. Elegí qué datos mostrar; tu DNI y tu mail nunca se muestran.</p>
-            <label className="block text-xs text-muted">Fecha de nacimiento
-              <input type="date" className={field + ' mt-1'} value={birth} max={new Date().toISOString().slice(0, 10)} onChange={(e) => setBirth(e.target.value)} />
-            </label>
-            {[
-              ['showNickname', 'Mostrar mi apodo'],
-              ['showNumber', 'Mostrar mi número'],
-              ['showAge', 'Mostrar mi edad (no la fecha)'],
-              ['showPhoto', 'Mostrar mi foto'],
-            ].map(([k, label]) => (
-              <label key={k} className="flex items-center gap-3 text-sm font-semibold">
-                <input type="checkbox" className="h-5 w-5 accent-accent" checked={pub[k]} onChange={(e) => setPub((s) => ({ ...s, [k]: e.target.checked }))} />
-                {label}
-              </label>
-            ))}
-            <button disabled={busy} onClick={savePublic} className="w-full rounded-2xl bg-accent py-3 font-extrabold text-black disabled:opacity-40">
-              Guardar
-            </button>
-            {user?.profileId && <Link to={'/jugador/' + user.profileId} className="block text-center text-sm font-bold text-accent">Ver mi banner</Link>}
-          </div>
-        </Card>
-      )}
-
+      <div className="space-y-4">
+        <CuentaCard run={run} busy={busy} setErr={setErr} />
       {p && (
         <Card title="Mis datos">
           <dl className="space-y-2 text-sm">
@@ -220,8 +153,57 @@ export default function PerfilPage() {
         </Card>
       )}
 
-      <MenuPrefsCard />
+        <AccountCard />
+      </div>
 
+      <div className="space-y-4">
+        {p && (
+          <Card title={p.isPlayer ? 'Mi perfil público' : 'Apodo y número (opcional)'}>
+            <div className="space-y-3">
+              <div className="grid grid-cols-3 gap-3">
+                <label className="col-span-2 block text-xs text-muted">Apodo
+                  <input className={field + ' mt-1'} placeholder="Reemplaza tu nombre en la app" maxLength={30} value={nick} onChange={(e) => setNick(e.target.value)} />
+                </label>
+                <label className="block text-xs text-muted">Número
+                  <input className={field + ' mt-1 font-mono'} placeholder="Ej.: 7" inputMode="numeric" maxLength={3} value={num} onChange={(e) => setNum(e.target.value.replace(/\D/g, '').slice(0, 3))} />
+                </label>
+              </div>
+              <p className="text-[11px] text-muted">Dejalos vacíos para volver a mostrar tu nombre y ocultar el número.</p>
+              {p.isPlayer && (
+                <>
+                  <div className="border-t border-line pt-3">
+                    <p className="text-xs text-muted">Cualquier persona puede ver tu banner de jugador. Elegí qué datos mostrar; tu DNI y tu mail nunca se muestran.</p>
+                  </div>
+                  <label className="block text-xs text-muted">Fecha de nacimiento
+                    <input type="date" className={field + ' mt-1'} value={birth} max={new Date().toISOString().slice(0, 10)} onChange={(e) => setBirth(e.target.value)} />
+                  </label>
+                  <div className="grid grid-cols-2 gap-x-3 gap-y-3">
+                    {[
+                      ['showNickname', 'Mostrar apodo'],
+                      ['showNumber', 'Mostrar número'],
+                      ['showAge', 'Mostrar edad'],
+                      ['showPhoto', 'Mostrar foto'],
+                    ].map(([k, label]) => (
+                      <label key={k} className="flex items-center gap-3 text-sm font-semibold">
+                        <input type="checkbox" className="h-5 w-5 accent-accent" checked={pub[k]} onChange={(e) => setPub((x) => ({ ...x, [k]: e.target.checked }))} />
+                        {label}
+                      </label>
+                    ))}
+                  </div>
+                </>
+              )}
+              <button disabled={busy} onClick={saveProfile} className="w-full rounded-2xl bg-accent py-3 font-extrabold text-black disabled:opacity-40">
+                Guardar
+              </button>
+              {p.isPlayer && user?.profileId && <Link to={'/jugador/' + user.profileId} className="block text-center text-sm font-bold text-accent">Ver mi banner</Link>}
+            </div>
+          </Card>
+        )}
+
+        <MenuPrefsCard />
+      </div>
+
+      <div className="grid gap-3 sm:grid-cols-2 lg:col-span-full">
       <button
         onClick={() => { resetTours(); startTour('inicio', user, menu); navigate('/') }}
         className="flex w-full items-center justify-center gap-2 rounded-2xl border border-line bg-surface py-3 font-bold"
@@ -232,8 +214,9 @@ export default function PerfilPage() {
       <button onClick={() => signOut().then(() => navigate('/'))} className="flex w-full items-center justify-center gap-2 rounded-2xl border border-line bg-surface py-3 font-bold">
         <LogOut size={18} /> Cerrar sesión
       </button>
+      </div>
 
-      <div className="rounded-3xl border border-danger/40 bg-surface p-5">
+      <div className="rounded-3xl border border-danger/40 bg-surface p-5 lg:col-span-full">
         {!confirmDelete ? (
           <button onClick={() => setConfirmDelete(true)} className="flex items-center gap-2 text-sm font-bold text-danger">
             <Trash2 size={16} /> Eliminar mi cuenta
