@@ -105,8 +105,15 @@ router.get('/champions', async (req, res) => {
       e.titles++;
       titles.set(t.champion.id, e);
     }
+    // Torneos en curso (sin campeón todavía), para listarlos en la pestaña Torneos
+    const ongoing = await prisma.tournament.findMany({
+      where: { ...f.where, status: 'ACTIVE' },
+      orderBy: [{ year: 'desc' }, { name: 'asc' }],
+      select: { id: true, name: true, year: true, edition: true, branch: true, modality: true },
+    });
     res.json({
       tournaments: list,
+      ongoing,
       titles: [...titles.values()].sort((a, b) => b.titles - a.titles || a.team.name.localeCompare(b.team.name)),
     });
   } catch (err) {

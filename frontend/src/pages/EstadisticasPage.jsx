@@ -500,20 +500,24 @@ export default function EstadisticasPage() {
       {tab === 'fama' && <SalonFama champ={champ} />}
 
       {tab === 'torneos' && (
-        <Card title="Torneos finalizados">
+        <Card title="Torneos">
           {champ === null && <p className="text-muted">Cargando…</p>}
-          {champ?.tournaments?.length === 0 && <p className="text-sm text-muted">No hay torneos finalizados con estos filtros.</p>}
+          {champ && !champ.ongoing?.length && !champ.tournaments?.length && <p className="text-sm text-muted">No hay torneos con estos filtros.</p>}
           <div className="m-cascade space-y-2 lg:grid lg:grid-cols-2 lg:gap-3 lg:space-y-0">
-            {(champ?.tournaments ?? []).map((t) => (
+            {[...(champ?.ongoing ?? []).map((t) => ({ ...t, ongoing: true })), ...(champ?.tournaments ?? [])].map((t) => (
               <Link key={t.id} to={'/liga/' + t.id} className="flex items-center gap-3 rounded-2xl bg-surface-2 p-3">
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-bold">{t.name}{t.edition ? ' · ' + t.edition : ''}</p>
                   <p className="text-xs text-muted">{t.year} · {BRANCH[t.branch] ?? t.branch} · {MODALITY[t.modality] ?? t.modality}</p>
                 </div>
-                <div className="flex shrink-0 items-center gap-2">
-                  <TeamBadge team={t.champion} size="sm" />
-                  <span className="max-w-[90px] truncate text-sm font-bold">{t.champion.name}</span>
-                </div>
+                {t.ongoing ? (
+                  <span className="shrink-0 rounded-full border border-accent px-2.5 py-1 text-xs font-bold text-accent">En curso</span>
+                ) : (
+                  <div className="flex shrink-0 items-center gap-2">
+                    <TeamBadge team={t.champion} size="sm" />
+                    <span className="max-w-[90px] truncate text-sm font-bold">{t.champion.name}</span>
+                  </div>
+                )}
               </Link>
             ))}
           </div>

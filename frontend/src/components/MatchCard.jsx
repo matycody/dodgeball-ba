@@ -41,12 +41,12 @@ function LiveMatchCard({ m, featured = false, to, badge }) {
       to={to ?? '/partido/' + m.id}
       className={'block rounded-3xl border bg-surface p-5 ' + statusBorder(m.status, featured ? 'border-live/40' : 'border-line')}
     >
-      {/* Celular: la pastilla arriba a la izquierda (el pin a la derecha) y el lugar centrado debajo, completo.
-          PC: todo en una fila, con el lugar centrado entre la pastilla y el pin. */}
+      {/* La pastilla arriba a la izquierda (el pin a la derecha); en el centro la cancha, y debajo el lugar completo (sin recortar). */}
       <div className="md:relative md:flex md:justify-center">
         <span className="-ml-2 block w-fit md:absolute md:left-0"><StatusPill status={m.status} /></span>
-        <p className="mt-1.5 text-balance text-center text-sm leading-snug text-muted md:mt-0 md:truncate md:px-28">{m.venue ? m.venue.name + ' · ' : ''}{courtLabel(m.court)}</p>
+        <p className={'mt-2 text-center text-sm font-extrabold uppercase tracking-wider md:mt-0 md:py-1 ' + (m.court ? 'text-accent' : 'text-muted')}>{courtLabel(m.court)}</p>
       </div>
+      {m.venue?.name && <p className="mt-1 text-balance text-center text-sm leading-snug text-muted">{m.venue.name}</p>}
       {m.phase?.label && (
         <p className="mt-2 text-center text-xs font-bold uppercase tracking-widest text-accent">
           {m.phase.kind === 'LEAGUE' && m.phase.zone ? m.phase.zone + ' · ' : ''}{m.phase.label}
