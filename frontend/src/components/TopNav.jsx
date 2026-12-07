@@ -70,6 +70,8 @@ export default function TopNav() {
     { to: partidos.to, label: 'Partidos' },
     { to: '/liga', label: 'Competiciones' },
     ...(loggedIn ? [{ to: '/estadisticas', label: 'Ranking' }] : []),
+    { to: '/predicciones', label: 'Predicciones' },
+    { to: '/cronometro', label: 'Cronómetro offline' },
   ]
   const groups = SECTIONS
     .map((s) => ({ title: s.title, items: s.keys.filter((k) => menu.includes(k) && ITEMS[k]).map((k) => ITEMS[k]) }))

@@ -10,7 +10,7 @@ import UserAvatar from './UserAvatar'
 
 // Versión de PC: reemplaza al menú lateral. Estas opciones salen al pasar el mouse por la foto de perfil y también están dentro de Mi perfil.
 // Competiciones, Ranking y Partidos ya están en el menú superior, así que no se repiten.
-const EN_MENU_SUPERIOR = ['/liga', '/estadisticas', '/partidos']
+const EN_MENU_SUPERIOR = ['/liga', '/estadisticas', '/partidos', '/predicciones', '/cronometro']
 
 const rowCls = 'flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-semibold'
 
