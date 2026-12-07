@@ -59,7 +59,7 @@ function MenuPrefsBody() {
       <p className="text-xs text-muted">Se guarda en este dispositivo.</p>
 
       {sections.length > 0 && (
-        <>
+        <div className="lg:hidden">
           <Head>Orden del menú lateral</Head>
           <p className="text-xs text-muted">Cada ítem se mueve solo dentro de su sección.</p>
           {sections.map((s) => (
@@ -75,7 +75,7 @@ function MenuPrefsBody() {
               </div>
             </div>
           ))}
-        </>
+        </div>
       )}
 
       <Head>Tema y color</Head>
@@ -100,7 +100,7 @@ export default function MenuPrefsCard() {
         <SlidersHorizontal size={20} className="shrink-0 text-accent" />
         <span className="min-w-0 flex-1">
           <span className="block font-extrabold">Personalización</span>
-          <span className="block text-xs text-muted">Orden del menú, tema y color</span>
+          <span className="block text-xs text-muted"><span className="lg:hidden">Orden del menú, </span><span className="hidden lg:inline">Tema y color</span><span className="lg:hidden">tema y color</span></span>
         </span>
         <ChevronDown size={20} className={'shrink-0 text-muted transition-transform ' + (open ? 'rotate-180' : '')} />
       </button>
