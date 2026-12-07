@@ -1,5 +1,5 @@
 ﻿import { useRef, useState } from 'react'
-import { ImagePlus } from 'lucide-react'
+import { ImagePlus, Crop } from 'lucide-react'
 import TeamBadge from './TeamBadge'
 import ImageCropper from './ImageCropper'
 
@@ -8,6 +8,24 @@ const MAX = 15 * 1024 * 1024
 export default function LogoPicker({ name, src, onPick, onClear, onError, disabled, label = 'Escudo' }) {
   const ref = useRef(null)
   const [crop, setCrop] = useState(null) // archivo elegido, pendiente de ajustar
+
+  const [loading, setLoading] = useState(false)
+
+  // Reajusta el escudo que ya está subido, sin tener que volver a elegir la imagen
+  const adjustCurrent = async () => {
+    setLoading(true)
+    try {
+      const r = await fetch(src, { cache: 'no-cache' })
+      if (!r.ok) throw new Error('http')
+      const b = await r.blob()
+      if (!b.type.startsWith('image/')) throw new Error('tipo')
+      setCrop(new File([b], 'escudo.' + (b.type.split('/')[1] || 'png').replace('jpeg', 'jpg').replace(/\+.*/, ''), { type: b.type }))
+    } catch {
+      onError?.('No se pudo cargar el escudo actual. Elegí la imagen de nuevo.')
+    } finally {
+      setLoading(false)
+    }
+  }
 
   const change = (e) => {
     const f = e.target.files?.[0]
@@ -31,6 +49,11 @@ export default function LogoPicker({ name, src, onPick, onClear, onError, disabl
         >
           <ImagePlus size={16} /> {src ? 'Cambiar imagen' : 'Elegir imagen'}
         </button>
+        {src && (
+          <button type="button" disabled={disabled || loading} onClick={adjustCurrent} className="flex items-center gap-1.5 text-xs font-bold text-accent disabled:opacity-40">
+            <Crop size={14} /> {loading ? 'Cargando…' : 'Ajustar el escudo actual'}
+          </button>
+        )}
         {onClear && src && (
           <button type="button" onClick={onClear} className="text-xs font-semibold text-danger">Quitar</button>
         )}
